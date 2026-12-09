@@ -336,7 +336,7 @@
      <p id="detailChangelog" style="margin:5px 0 0;"></p>
     </div>
     <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:17px;">
-     <a class="btn-download" href="#" id="detailDownloadBtn" onclick="incrementDownload()"> <i class="fa-solid fa-download"></i> Unduh Sekarang </a>
+     <a class="btn-download" href="#" id="detailDownloadBtn"> <i class="fa-solid fa-download"></i> Unduh Sekarang </a>
      <button aria-label="Bagikan aplikasi" class="nav-btn" onclick="openShareModal()"><i class="fa-solid fa-qrcode"></i></button>
     </div>
     <!-- REVIEWS -->
@@ -480,10 +480,10 @@
     <div style="width:48px; height:48px; display:grid; place-items:center; margin:0 auto 10px; border-radius:14px; color:#818cf8; background:rgba(99,102,241,.1);">
      <i class="fa-solid fa-qrcode"></i>
     </div>
-    <h3 style="margin:0 0 5px; font-size:1.05rem;">Bagikan Aplikasi</h3>
+    <h3 id="shareAppTitle" style="margin:0 0 5px; font-size:1.05rem;">Bagikan Aplikasi</h3>
     <p style="margin:0 0 15px; color:var(--text-muted); font-size:.7rem;">Scan QR Code untuk membuka halaman aplikasi.</p>
     <div id="qrcodeContainer" style="background:#fff; padding:12px; border-radius:14px; display:inline-block; margin-bottom:14px; box-shadow:0 15px 35px rgba(0,0,0,.25);">
-     <img alt="QR Code aplikasi" id="qrImg" loading="lazy" decoding="async" style="width:170px; height:170px; display:block;">
+     <img alt="QR Code aplikasi" id="qrImg" width="170" height="170" decoding="async" style="width:170px; height:170px; display:block; background:#fff;">
     </div>
     <button class="nav-btn primary-action" onclick="copyAppShareLink()" style="width:100%; justify-content:center; min-height:44px;"><i class="fa-solid fa-copy"></i> Salin Tautan</button>
    </div>
@@ -687,7 +687,7 @@
   <!-- =========================================================
          JAVASCRIPT
     ========================================================== -->
-  <script src="js/main.js?v=30"></script>
+  <script src="js/main.js?v=31"></script>
   <script>
     // Global helpers for inline onclick
     window.closeModalDirect = window.closeModalDirect || function (modalId) {

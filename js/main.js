@@ -1154,3 +1154,107 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 100);
     }
 });
+
+/* =========================================================
+   BAGIKAN APLIKASI — QR + salin tautan
+   Pustaka QR (20 KB) dimuat saat pertama kali dibutuhkan saja.
+   ========================================================= */
+var sayutiQrLoader = null;
+
+function sayutiLoadQrLib() {
+    if (window.qrcode) return Promise.resolve(window.qrcode);
+    if (sayutiQrLoader) return sayutiQrLoader;
+    sayutiQrLoader = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'js/vendor/qrcode.min.js';
+        s.async = true;
+        s.onload = function () {
+            if (window.qrcode) resolve(window.qrcode);
+            else reject(new Error('pustaka QR tidak tersedia'));
+        };
+        s.onerror = function () { reject(new Error('gagal memuat pustaka QR')); };
+        document.head.appendChild(s);
+    });
+    return sayutiQrLoader;
+}
+
+function sayutiShareUrl(appId) {
+    var base = location.origin + location.pathname;
+    return appId ? base + '?app=' + encodeURIComponent(String(appId)) : base;
+}
+
+async function openShareModal() {
+    var modal = document.getElementById('shareModal');
+    if (!modal) return;
+
+    var app = activeAppId != null ? dbApps.find(function (a) { return String(a.id) === String(activeAppId); }) : null;
+    var url = app ? sayutiShareUrl(app.id) : sayutiShareUrl(null);
+    modal.dataset.shareUrl = url;
+
+    var title = document.getElementById('shareAppTitle');
+    if (title) title.textContent = app ? 'Bagikan ' + app.title : 'Bagikan Halaman Ini';
+
+    modal.classList.add('active');
+
+    var img = document.getElementById('qrImg');
+    if (!img) return;
+    img.removeAttribute('src');
+    img.setAttribute('aria-busy', 'true');
+
+    try {
+        var qrlib = await sayutiLoadQrLib();
+        var qr = qrlib(0, 'M');
+        qr.addData(url);
+        qr.make();
+        var svg = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        img.alt = 'QR Code ' + (app ? app.title : 'halaman ini');
+    } catch (err) {
+        img.alt = 'QR Code gagal dibuat';
+        showToast('QR gagal dibuat, gunakan tombol salin tautan');
+    } finally {
+        img.removeAttribute('aria-busy');
+    }
+}
+
+async function copyAppShareLink() {
+    var modal = document.getElementById('shareModal');
+    var url = (modal && modal.dataset.shareUrl) || sayutiShareUrl(activeAppId);
+    var copied = false;
+
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(url);
+            copied = true;
+        }
+    } catch (err) {
+        copied = false;
+    }
+
+    if (!copied) {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { copied = document.execCommand('copy'); } catch (err) { copied = false; }
+        document.body.removeChild(ta);
+    }
+
+    showToast(copied ? 'Tautan disalin: ' + url : 'Salin manual: ' + url);
+}
+
+// Membuka detail aplikasi bila halaman dibuka dari tautan ?app=<id>
+function openAppFromUrl() {
+    var id = new URLSearchParams(location.search).get('app');
+    if (!id) return;
+    var app = dbApps.find(function (a) { return String(a.id) === String(id); });
+    if (!app) return;
+    switchView('apps');
+    openDetailModal(app.id);
+}
+
+document.addEventListener('DOMContentLoaded', openAppFromUrl);
