@@ -675,3 +675,46 @@ button, .nav-btn, .hero-btn, .filter-btn, .fav-btn-card {
 #heroTotalApps, #heroTotalDownloads, #heroTotalReviews {
   font-weight: 800;
 }
+
+/* =========================================================
+   LAPISAN PERFORMA (tanpa mengubah tampilan)
+   - kartu di luar layar tidak dirender sampai terlihat
+   - hover tetap halus tanpa library animasi eksternal
+   - blur berat dimatikan di perangkat kecil / hemat daya
+   ========================================================= */
+.app-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 220px;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.app-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+}
+.app-card:active {
+  transform: translateY(0) scale(.995);
+}
+
+/* Orb latar: ganti filter blur mahal dengan radial-gradient (hasil visual mirip) */
+.glow-orb {
+  filter: none;
+  background: radial-gradient(circle, currentColor 0%, transparent 68%);
+  opacity: .35;
+}
+.glow-1 { color: #6366f1; }
+.glow-2 { color: #0891b2; }
+
+/* Hindari layer memori besar dari will-change permanen */
+.visual-card-main { will-change: auto; }
+
+@media (max-width: 800px) {
+  /* Blur backdrop mahal di GPU mobile tanpa manfaat besar */
+  nav, #appHeader, #appSearchBar, .app-drawer-backdrop { backdrop-filter: none; }
+  .modal-overlay { backdrop-filter: none; }
+  .visual-card-main, .visual-card-float, .visual-orbit, .visual-glow { animation: none; }
+  .glow-orb { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-card { transition: none; }
+}

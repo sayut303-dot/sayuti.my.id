@@ -10,26 +10,17 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
   <meta content="SayutiHub — pusat aplikasi, marketplace digital, unduhan APK dan software dengan tampilan modern." name="description">
   <title>SayutiHub — Pusat Aplikasi & Marketplace Jawa</title>
-  <!-- Fonts -->
+  <!-- Fonts: satu file variable (400-800) menggantikan 6 file bobot terpisah -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
   <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com" rel="preconnect">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <!-- Theatre.js (animation) via esm.sh CDN -->
-  <script type="importmap">
-  {
-    "imports": {
-      "@theatre/core": "https://esm.sh/@theatre/core@0.7.2",
-      "@theatre/studio": "https://esm.sh/@theatre/studio@0.7.2"
-    }
-  }
-  </script>
   <!-- Main CSS -->
-  <link href="css/style.css?v=13" rel="stylesheet">
+  <link href="css/style.css?v=14" rel="stylesheet">
   <!-- App-specific CSS (injected via script) -->
   <style id="appStyles"></style>
  </head>
@@ -697,7 +688,7 @@
   <!-- =========================================================
          JAVASCRIPT
     ========================================================== -->
-  <script src="js/main.js?v=29"></script>
+  <script src="js/main.js?v=30"></script>
   <script>
     // Global helpers for inline onclick
     window.closeModalDirect = window.closeModalDirect || function (modalId) {
@@ -789,79 +780,27 @@
       if (dashboard) dashboard.textContent = formatted;
       if (hero) hero.textContent = formatted;
     }
-    setInterval(function() { syncHeroStats(); syncDownloadTotalFromApps(); }, 500);
-    document.addEventListener('DOMContentLoaded', function() { syncHeroStats(); syncDownloadTotalFromApps(); });
+    // Cukup sinkron sekali setelah render + saat grid berubah (bukan tiap 500ms terus-menerus).
+    var sayutiSyncQueued = false;
+    function scheduleSync() {
+      if (sayutiSyncQueued) return;
+      sayutiSyncQueued = true;
+      var run = function () {
+        sayutiSyncQueued = false;
+        syncHeroStats();
+        syncDownloadTotalFromApps();
+      };
+      if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 800 });
+      else window.setTimeout(run, 120);
+    }
+    document.addEventListener('DOMContentLoaded', scheduleSync);
+    ['appGrid', 'appsGrid', 'favoritesGrid'].forEach(function (id) {
+      var grid = document.getElementById(id);
+      if (grid && window.MutationObserver) {
+        new MutationObserver(scheduleSync).observe(grid, { childList: true });
+      }
+    });
     document.addEventListener('keydown', function(event) { if (event.key === 'Escape') { document.querySelectorAll('.modal-overlay.active').forEach(function(m) { m.classList.remove('active'); }); } });
-      </script>
-      <!-- Theatre.js Example Usage -->
-      <script type="module">
-        import { getProject } from '@theatre/core';
-        import studio from '@theatre/studio';
-
-        // Wait for DOM and apps to render
-        function initTheatre() {
-          // Initialize Theatre.js Studio (dev tools)
-          studio.initialize();
-
-          // Create a project
-          const project = getProject('SayutiHub Animations', { state: {} });
-          const heroSheet = project.sheet('Hero Animations');
-
-          // Function to animate cards
-          function animateCards() {
-            const cards = document.querySelectorAll('.app-card');
-            cards.forEach((card, index) => {
-              // Skip if already animated
-              if (card.dataset.theatreAnimated) return;
-              card.dataset.theatreAnimated = 'true';
-
-              const obj = heroSheet.object(`Card ${index}`, {
-                y: 0,
-                scale: 1,
-                opacity: 1,
-              });
-
-              card.addEventListener('mouseenter', () => {
-                obj.animate('y', { to: -8, duration: 0.2, easing: 'easeOut' });
-                obj.animate('scale', { to: 1.02, duration: 0.2, easing: 'easeOut' });
-              });
-
-              card.addEventListener('mouseleave', () => {
-                obj.animate('y', { to: 0, duration: 0.3, easing: 'easeOut' });
-                obj.animate('scale', { to: 1, duration: 0.3, easing: 'easeOut' });
-              });
-
-              obj.onValuesChange(({ y, scale }) => {
-                card.style.transform = `translateY(${y}px) scale(${scale})`;
-              });
-            });
-          }
-
-          // Run after apps render (check every 200ms)
-          const checkInterval = setInterval(() => {
-            if (document.querySelectorAll('.app-card').length > 0) {
-              clearInterval(checkInterval);
-              animateCards();
-            }
-          }, 200);
-
-          // Also re-animate when apps re-render (e.g., filter/search)
-          const observer = new MutationObserver(() => {
-            animateCards();
-          });
-          const grids = document.querySelectorAll('#appGrid, #appsGrid, #favoritesGrid');
-          grids.forEach(grid => {
-            if (grid) observer.observe(grid, { childList: true, subtree: true });
-          });
-
-          console.log('Theatre.js initialized - ready for animations');
-        }
-
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initTheatre);
-        } else {
-          initTheatre();
-        }
       </script>
     </body>
     </html>

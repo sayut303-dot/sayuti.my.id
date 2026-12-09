@@ -341,7 +341,7 @@ function renderApps() {
             
             let iconContent = app.icon && app.icon.startsWith('fa-') 
                 ? `<i class="fa-solid ${app.icon}"></i>` 
-                : `<img src="${sayutiIconUrl(app.icon)}" style="width:100%; height:100%; object-fit:cover; border-radius:12px;" alt="${app.title}">`;
+                : `<img src="${sayutiIconUrl(app.icon)}" loading="lazy" decoding="async" width="52" height="52" style="width:100%; height:100%; object-fit:cover; border-radius:12px;" alt="${app.title}">`;
 
             let card = document.createElement('div');
             card.className = 'app-card';
@@ -431,7 +431,7 @@ function openDetailModal(appId) {
 
     let iconContent = app.icon && app.icon.startsWith('fa-') 
         ? `<i class="fa-solid ${app.icon}"></i>` 
-        : `<img src="${sayutiIconUrl(app.icon)}" style="width:100%; height:100%; object-fit:cover; border-radius:12px;" alt="${app.title}">`;
+        : `<img src="${sayutiIconUrl(app.icon)}" loading="lazy" decoding="async" width="52" height="52" style="width:100%; height:100%; object-fit:cover; border-radius:12px;" alt="${app.title}">`;
 
     if(document.getElementById('detailTitle')) document.getElementById('detailTitle').innerText = app.title;
     if(document.getElementById('detailDesc')) document.getElementById('detailDesc').innerText = app.fullDesc;
@@ -984,7 +984,7 @@ function renderAppsToGrid(gridId, searchInputId) {
 
             let iconContent = app.icon && app.icon.startsWith('fa-')
                 ? `<i class="fa-solid ${app.icon}"></i>`
-                : `<img src="${sayutiIconUrl(app.icon)}" style="width:100%; height:100%; object-fit:cover; border-radius:12px;" alt="${app.title}">`;
+                : `<img src="${sayutiIconUrl(app.icon)}" loading="lazy" decoding="async" width="52" height="52" style="width:100%; height:100%; object-fit:cover; border-radius:12px;" alt="${app.title}">`;
 
             let card = document.createElement('div');
             card.className = 'app-card';

@@ -1,80 +1,87 @@
-// SayutiHub Service Worker — offline caching for PWA
-const CACHE_NAME = 'sayutihub-v1';
-const STATIC_ASSETS = [
+// SayutiHub Service Worker - cache ringan + offline fallback
+const CACHE_VERSION = 'sayutihub-v2';
+
+// Inti aplikasi saja. Ikon PWA & aset eksternal di-cache saat benar-benar dipakai,
+// supaya instalasi SW tidak berat dan tidak gagal kalau satu file hilang.
+const PRECACHE = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/css/style.css?v=12',
-  '/js/main.js?v=27',
-  '/assets/batik-jawa.svg',
-  '/icons/icon-72.png',
-  '/icons/icon-96.png',
-  '/icons/icon-128.png',
-  '/icons/icon-144.png',
-  '/icons/icon-152.png',
-  '/icons/icon-192.png',
-  '/icons/icon-384.png',
-  '/icons/icon-512.png',
-  'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
+  '/css/style.css',
+  '/js/main.js',
+  '/assets/batik-jawa.svg'
 ];
 
-// Install — cache static assets
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(STATIC_ASSETS))
-      .then(() => self.skipWaiting())
-  );
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_VERSION);
+    // allSettled: satu file gagal tidak membatalkan seluruh instalasi
+    await Promise.allSettled(
+      PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' })))
+    );
+    await self.skipWaiting();
+  })());
 });
 
-// Activate — clean old caches
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys.filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
-// Fetch — network first, fallback to cache
-self.addEventListener('fetch', event => {
+function isCacheable(request, url) {
+  if (request.method !== 'GET') return false;
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
+  // Jangan simpan APK / arsip besar di Cache Storage
+  if (/\.(apk|zip|exe|msi|7z|rar)$/i.test(url.pathname)) return false;
+  return true;
+}
+
+self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
+  if (!isCacheable(request, url)) return;
 
-  // Skip non-GET requests
-  if (request.method !== 'GET') return;
-
-  // Skip cross-origin requests that aren't in our static list
-  if (url.origin !== location.origin && !STATIC_ASSETS.includes(request.url)) {
+  // Halaman: jaringan dulu supaya update langsung terlihat, cache sebagai cadangan offline
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(request);
+        const cache = await caches.open(CACHE_VERSION);
+        cache.put('/index.html', fresh.clone());
+        return fresh;
+      } catch (err) {
+        const cached = (await caches.match(request)) || (await caches.match('/index.html'));
+        return cached || Response.error();
+      }
+    })());
     return;
   }
 
-  event.respondWith(
-    caches.match(request)
-      .then(cached => {
-        const fetchPromise = fetch(request)
-          .then(networkResponse => {
-            // Cache successful responses
-            if (networkResponse.ok) {
-              const responseClone = networkResponse.clone();
-              caches.open(CACHE_NAME).then(cache => cache.put(request, responseClone));
-            }
-            return networkResponse;
-          })
-          .catch(() => cached); // Offline fallback
+  // Aset statis: tampilkan dari cache (instan) sambil memperbarui di latar belakang
+  const revalidate = fetch(request)
+    .then((response) => {
+      if (response && (response.ok || response.type === 'opaque')) {
+        caches.open(CACHE_VERSION).then((cache) => cache.put(request, response.clone()));
+      }
+      return response;
+    })
+    .catch(() => null);
 
-        return cached || fetchPromise;
-      })
-  );
+  // waitUntil dipanggil sinkron, sebelum ada await
+  event.waitUntil(revalidate);
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_VERSION);
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const fresh = await revalidate;
+    return fresh || Response.error();
+  })());
 });
 
-// Handle messages from client
-self.addEventListener('message', event => {
-  if (event.data === 'skipWaiting') {
-    self.skipWaiting();
-  }
+self.addEventListener('message', (event) => {
+  if (event.data === 'skipWaiting') self.skipWaiting();
 });
