@@ -1,5 +1,5 @@
-// SayutiHub Service Worker - cache ringan + offline fallback
-const CACHE_VERSION = 'sayutihub-v2';
+﻿// SayutiHub Service Worker - cache ringan + offline fallback
+const CACHE_VERSION = 'sayutihub-v3';
 
 // Inti aplikasi saja. Ikon PWA & aset eksternal di-cache saat benar-benar dipakai,
 // supaya instalasi SW tidak berat dan tidak gagal kalau satu file hilang.
@@ -8,6 +8,7 @@ const PRECACHE = [
   '/index.html',
   '/manifest.json',
   '/css/style.css',
+  '/css/icons.css',
   '/js/main.js',
   '/assets/batik-jawa.svg'
 ];
