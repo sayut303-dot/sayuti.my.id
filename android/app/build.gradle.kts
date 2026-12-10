@@ -22,6 +22,17 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
         }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            // APK publik ditandatangani dengan kunci debug mesin build ini.
+            // Untuk distribusi Play Store, ganti dengan keystore rilis sendiri.
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
 
     compileOptions {

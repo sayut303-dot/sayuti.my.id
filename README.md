@@ -21,6 +21,8 @@ Katalog aplikasi Android dan tools Windows buatan Sayuti. Dibangun sebagai situs
 
 Folder [`android/`](android) berisi aplikasi Android native (Kotlin + Jetpack Compose) untuk katalog SayutiHub.
 
+**Unduh APK:** [sayuti.my.id/SayutiHub.apk](https://sayuti.my.id/SayutiHub.apk) — Android 11 atau lebih baru.
+
 Fitur:
 
 - Katalog dengan pencarian instan, filter kategori, dan urutan (terpopuler, rating, nama, terbaru).
@@ -38,6 +40,16 @@ Persyaratan: **Android 11 (API 30) atau lebih baru**, Android Studio terbaru (pr
 2. Tunggu Gradle Sync selesai.
 3. Pilih perangkat/emulator Android 11+ lalu **Run**.
 4. APK debug dihasilkan di `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+Untuk APK publik yang lebih kecil (minify + shrink resource):
+
+```bash
+cd android
+./gradlew assembleRelease
+# hasil: app/build/outputs/apk/release/app-release.apk
+```
+
+APK rilis di atas ditandatangani dengan kunci debug mesin build (cukup untuk pemasangan mandiri). Untuk Play Store, buat keystore rilis sendiri dan ganti `signingConfig` pada `buildTypes.release`.
 
 `local.properties` berisi `sdk.dir` milik mesin ini dan tidak di-commit. Android Studio akan membuatnya otomatis bila belum ada.
 
