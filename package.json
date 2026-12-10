@@ -1,23 +1,27 @@
 {
   "name": "sayuti.my.id",
-  "version": "1.0.0",
-  "description": "SayutiHub adalah platform web sederhana untuk menemukan, mengunduh, dan mengelola aplikasi digital (APK/software) dengan tampilan modern, cepat, dan responsif (desktop & mobile).",
-  "main": "sw.js",
+  "version": "3.0.0",
+  "description": "SayutiHub — katalog aplikasi Android dan tools Windows dengan pencarian cepat, halaman detail, ulasan, dan panel admin.",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node tools/build-icons.mjs && node tools/build-app-pages.mjs",
+    "build:pages": "node tools/build-app-pages.mjs",
+    "build:icons": "node tools/build-icons.mjs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sayut303-dot/sayuti.my.id.git"
   },
-  "keywords": [],
+  "keywords": [
+    "apk",
+    "katalog-aplikasi",
+    "sayutihub",
+    "static-site"
+  ],
   "type": "commonjs",
   "bugs": {
     "url": "https://github.com/sayut303-dot/sayuti.my.id/issues"
   },
-  "homepage": "https://github.com/sayut303-dot/sayuti.my.id#readme",
-  "dependencies": {
-    "@theatre/core": "^0.7.2",
-    "@theatre/studio": "^0.7.2"
-  }
+  "homepage": "https://sayuti.my.id",
+  "devDependencies": {}
 }

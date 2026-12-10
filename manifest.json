@@ -1,13 +1,17 @@
 {
-  "name": "SayutiHub — Pusat Aplikasi & Marketplace",
+  "name": "SayutiHub — Pusat Aplikasi & Software",
   "short_name": "SayutiHub",
-  "description": "Temukan, unduh, dan kelola aplikasi digital favorit Anda melalui SayutiHub. Dirancang cepat, sederhana, modern, dan nyaman digunakan di desktop maupun mobile.",
+  "description": "Katalog aplikasi Android dan tools Windows pilihan. Cari, unduh, dan simpan favorit dengan cepat di satu tempat.",
+  "id": "/",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#070a12",
   "theme_color": "#6366f1",
   "orientation": "portrait-primary",
   "scope": "/",
+  "lang": "id",
+  "dir": "ltr",
   "icons": [
     {
       "src": "icons/icon-72.png",
@@ -58,14 +62,21 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["shopping", "utilities", "productivity"],
+  "categories": ["productivity", "utilities", "shopping"],
   "screenshots": [],
   "shortcuts": [
+    {
+      "name": "Katalog aplikasi",
+      "short_name": "Katalog",
+      "description": "Jelajahi seluruh katalog aplikasi",
+      "url": "/#katalog",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
     {
       "name": "Favorit",
       "short_name": "Favorit",
       "description": "Lihat aplikasi favorit Anda",
-      "url": "/?view=favorites",
+      "url": "/#favorit",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
     }
   ],

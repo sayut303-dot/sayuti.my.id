@@ -1,19 +1,20 @@
-// SayutiHub Service Worker - cache ringan + offline fallback
-const CACHE_VERSION = 'sayutihub-v4';
+// SayutiHub Service Worker — cache ringan + offline fallback
+const CACHE_VERSION = 'sayutihub-v5';
 
-// Inti saja. CSS/JS pakai URL ber-versi (?v=) sehingga cukup di-cache saat dipakai;
-// ini mencegah SW menyajikan CSS lama setelah deploy.
+// Inti saja. CSS/JS memakai URL ber-versi (?v=) sehingga cukup di-cache saat dipakai;
+// ini mencegah SW menyajikan aset lama setelah deploy.
 const PRECACHE = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/assets/batik-jawa.svg'
+  '/assets/logo.svg',
+  '/icons/icon-192.png'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_VERSION);
-    // allSettled: satu file gagal tidak membatalkan seluruh instalasi
+    // allSettled: satu berkas gagal tidak membatalkan seluruh instalasi
     await Promise.allSettled(
       PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' })))
     );
@@ -24,7 +25,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -42,15 +43,17 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (!isCacheable(request, url)) return;
 
-  // Halaman: jaringan dulu supaya update langsung terlihat, cache sebagai cadangan offline
+  // Halaman: jaringan dulu supaya pembaruan langsung terlihat, cache sebagai cadangan offline
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
         const fresh = await fetch(request);
-        const cache = await caches.open(CACHE_VERSION);
-        cache.put('/index.html', fresh.clone());
+        if (fresh && fresh.ok) {
+          const cache = await caches.open(CACHE_VERSION);
+          cache.put(request, fresh.clone());
+        }
         return fresh;
-      } catch (err) {
+      } catch (error) {
         const cached = (await caches.match(request)) || (await caches.match('/index.html'));
         return cached || Response.error();
       }

@@ -1,0 +1,3 @@
+/* Dibuat otomatis oleh tools/build-app-pages.mjs — jangan diedit manual. */
+window.SAYUTI_PAGE_SLUGS = ["toko-sembako","sayuti-autoclicker","klikwacepat","netmeter","nonton","dopamine-tv","resistor","clouda6000-remote","vidioplayer","otg-backup-manager"];
+window.SAYUTI_PAGE_MAP = {"1":"app/toko-sembako.html","2":"app/sayuti-autoclicker.html","1787488454945":"app/klikwacepat.html","1789563107175":"app/netmeter.html","1790000000001":"app/nonton.html","1794320000001":"app/dopamine-tv.html","1794320000002":"app/resistor.html","1794320000003":"app/clouda6000-remote.html","1794320000004":"app/vidioplayer.html","1794320000006":"app/otg-backup-manager.html"};

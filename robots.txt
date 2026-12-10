@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /cloudflare/
+
+Sitemap: https://sayuti.my.id/sitemap.xml

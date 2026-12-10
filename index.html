@@ -2,804 +2,684 @@
 <html lang="id">
  <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
-  <meta content="#6366f1" name="theme-color">
-  <meta content="dark" name="color-scheme">
-  <meta content="yes" name="apple-mobile-web-app-capable">
-  <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SayutiHub — Pusat Aplikasi, APK & Software Pilihan</title>
+  <meta name="description" content="SayutiHub adalah katalog aplikasi dan software pilihan buatan Sayuti. Unduh APK Android, tools Windows, dan utilitas digital dengan cepat, aman, dan gratis.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://sayuti.my.id/">
+  <meta name="theme-color" content="#070a12">
+  <meta name="color-scheme" content="dark light">
+  <meta name="application-name" content="SayutiHub">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SayutiHub">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SayutiHub">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="SayutiHub — Pusat Aplikasi, APK & Software Pilihan">
+  <meta property="og:description" content="Temukan dan unduh aplikasi Android, tools Windows, dan utilitas digital pilihan dalam satu tempat.">
+  <meta property="og:url" content="https://sayuti.my.id/">
+  <meta property="og:image" content="https://sayuti.my.id/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SayutiHub — Pusat Aplikasi & Software">
+  <meta name="twitter:description" content="Katalog aplikasi Android dan tools Windows pilihan. Cepat, ringan, gratis.">
+  <meta name="twitter:image" content="https://sayuti.my.id/assets/og-cover.jpg">
+
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-  <meta content="SayutiHub — pusat aplikasi, marketplace digital, unduhan APK dan software dengan tampilan modern." name="description">
-  <title>SayutiHub — Pusat Aplikasi & Marketplace Jawa</title>
-  <!-- Fonts: satu file variable (400-800) menggantikan 6 file bobot terpisah -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
-  <!-- Ikon: SVG inline, bukan webfont Font Awesome -->
-  <link href="css/icons.css?v=1" rel="stylesheet">
-  <!-- Main CSS -->
-  <link href="css/style.css?v=15" rel="stylesheet">
-  <!-- App-specific CSS (injected via script) -->
-  <style id="appStyles"></style>
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://sayutihub-upload.sayut303.workers.dev">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="css/icons.css?v=3" rel="stylesheet">
+  <link href="css/style.css?v=18" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sayuti_theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://sayuti.my.id/#website",
+        "url": "https://sayuti.my.id/",
+        "name": "SayutiHub",
+        "description": "Katalog aplikasi Android dan tools Windows pilihan buatan Sayuti.",
+        "inLanguage": "id-ID",
+        "publisher": { "@id": "https://sayuti.my.id/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://sayuti.my.id/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://sayuti.my.id/#organization",
+        "name": "SayutiHub",
+        "url": "https://sayuti.my.id/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://sayuti.my.id/icons/icon-512.png"
+        },
+        "sameAs": ["https://github.com/sayut303-dot/sayuti.my.id"]
+      }
+    ]
+  }
+  </script>
  </head>
  <body>
-  <!-- =========================================================
-         BACKGROUND
-    ========================================================== -->
-  <div class="glow-orb glow-1"></div>
-  <div class="glow-orb glow-2"></div>
-  <!-- =========================================================
-         TOP NAV (Web only) / App Header (App only)
-    ========================================================== -->
-  <nav id="topNav" aria-label="Navigasi utama" class="top-nav">
-   <div aria-label="Kembali ke halaman utama" class="brand" onclick="switchView('home')" role="button" tabindex="0">
-    <div class="brand-icon">
-     <i class="fa-solid fa-cubes-stacked"></i>
-    </div>
-    <div class="brand-text">
-     <span class="brand-name"> SayutiHub </span> <span class="brand-sub"> DIGITAL APP MARKETPLACE • v3 </span>
-    </div>
-   </div>
-   <div class="nav-actions" id="navActions">
-       <button aria-label="Aplikasi favorit" class="nav-btn" onclick="switchView('favorites')"><i class="fa-solid fa-heart"></i> <span>Favorit</span> <span id="favCount">0</span></button>
-       <a href="https://sayuti.my.id" class="nav-btn primary-action" aria-label="Install SayutiHub App" style="text-decoration:none" id="downloadAppBtn"><i class="fa-solid fa-mobile-screen-button"></i> <span>Download App</span></a>
-     </div>
-  </nav>
-  <!-- App-only header (replaces topNav in app mode) -->
-  <header id="appHeader" style="display:none; position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(15,23,42,.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,.05); padding:10px 16px;">
-   <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:480px; margin:0 auto;">
-    <div class="brand" onclick="switchView('home')" style="cursor:pointer;">
-     <div class="brand-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
-     <div class="brand-text"><span class="brand-name">SayutiHub</span></div>
-    </div>
-    <div style="display:flex; align-items:center; gap:8px;">
-     <button id="appMenuBtn" class="nav-btn" onclick="toggleAppDrawer()" aria-label="Menu" style="padding:8px;"><i class="fa-solid fa-bars"></i></button>
-    </div>
-   </div>
-  </header>
-  <!-- App Drawer (slide-in menu) -->
-  <div id="appDrawer" class="app-drawer" aria-hidden="true">
-   <div class="app-drawer-backdrop" onclick="closeAppDrawer()"></div>
-   <div class="app-drawer-panel">
-    <div class="app-drawer-header">
-     <div class="brand" onclick="closeAppDrawer(); switchView('home')">
-      <div class="brand-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
-      <div class="brand-text"><span class="brand-name">SayutiHub</span></div>
-     </div>
-     <button class="nav-btn" onclick="closeAppDrawer()" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <nav id="appDrawerMenu" class="app-drawer-menu"></nav>
-    <div class="app-drawer-footer">
-     <div style="font-size:0.7rem; color:var(--text-muted); text-align:center; padding:12px;">SayutiHub v<span id="appVersion">1.0</span></div>
-    </div>
-   </div>
-  </div>
-   <!-- =========================================================
-          HERO (Web only)
-    ========================================================== -->
-  <header class="hero" id="mainHeader">
-   <div class="hero-content">
-    <div class="hero-badge">
-     <i class="fa-solid fa-sparkles"></i> PLATFORM APLIKASI MANDIRI
-    </div>
-    <h1>Semua Aplikasi.
-     <br>
-     <span>Satu Tempat.</span></h1>
-    <p class="hero-description">Temukan, unduh, dan kelola aplikasi digital favorit Anda melalui SayutiHub. Dirancang cepat, sederhana, modern, dan nyaman digunakan di desktop maupun mobile.</p>
-    <div class="hero-actions">
-     <button class="hero-btn primary" onclick="document.getElementById('searchInput').focus()"><i class="fa-solid fa-magnifying-glass"></i> Jelajahi Aplikasi</button>
-     <button class="hero-btn" onclick="switchView('favorites')"><i class="fa-solid fa-heart"></i> Favorit Saya</button>
-    </div>
-   </div>
-   <div class="hero-visual">
-    <div class="visual-orbit orbit-one"></div>
-    <div class="visual-orbit orbit-two"></div>
-    <div class="visual-glow glow-a"></div>
-    <div class="visual-glow glow-b"></div>
-    <div class="visual-card visual-card-main">
-     <div class="visual-window-bar">
-      <span></span><span></span><span></span>
-     </div>
-     <div class="visual-window-content">
-      <div class="visual-app-icon">
-       <i class="fa-solid fa-cubes-stacked"></i>
-      </div>
-      <div class="visual-lines">
-       <i></i><i></i><i></i>
-      </div>
-      <div class="visual-mini-grid">
-       <span><i class="fa-solid fa-download"></i></span> <span><i class="fa-solid fa-star"></i></span> <span><i class="fa-solid fa-bolt"></i></span>
-      </div>
-     </div>
-    </div>
-    <div class="visual-card visual-card-float float-one">
-     <i class="fa-solid fa-cloud-arrow-down"></i>
-    </div>
-    <div class="visual-card visual-card-float float-two">
-     <i class="fa-solid fa-shield-halved"></i>
-    </div>
-    <div class="visual-card visual-card-float float-three">
-     <i class="fa-solid fa-mobile-screen-button"></i>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header" id="siteHeader">
+   <div class="header-inner">
+    <a class="brand" href="./">
+     <img class="brand-logo" src="assets/logo.svg" width="38" height="38" alt="">
+     <span class="brand-text">
+      <strong>SayutiHub</strong>
+      <small>Digital App Directory</small>
+     </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navigasi utama">
+     <a class="nav-link active" href="#katalog" data-view="home">Katalog</a>
+     <a class="nav-link" href="#favorit" data-view="favorites">
+      Favorit <span class="count" data-fav-count>0</span>
+     </a>
+     <a class="nav-link" href="https://github.com/sayut303-dot/sayuti.my.id" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+
+    <div class="header-actions">
+     <button class="icon-btn header-fav" id="headerFavBtn" type="button" aria-label="Buka aplikasi favorit" title="Favorit">
+      <i class="fa-solid fa-heart"></i>
+      <span class="header-fav-count" data-fav-count>0</span>
+     </button>
+     <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+      <i class="fa-solid fa-sun"></i>
+     </button>
+     <button class="cmd-trigger" id="commandTrigger" type="button" aria-label="Cari aplikasi (Ctrl K)">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>Cari aplikasi</span>
+      <kbd>Ctrl K</kbd>
+     </button>
+     <button class="btn btn-primary install-btn" id="installBtn" type="button" hidden>
+      <i class="fa-solid fa-mobile-screen-button"></i>
+      <span>Instal app</span>
+     </button>
     </div>
    </div>
   </header>
-  <!-- =========================================================
-         SEARCH BAR (App mode - always visible below header)
-    ========================================================== -->
-  <div id="appSearchBar" style="display:none; position:fixed; top:56px; left:0; right:0; z-index:99; padding:8px 16px; background:rgba(15,23,42,.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,.05);">
-   <div style="max-width:480px; margin:0 auto;">
-    <div class="search-box" style="margin:0;">
-     <i class="fa-solid fa-magnifying-glass"></i> <input aria-label="Cari aplikasi" autocomplete="off" id="appSearchInput" oninput="renderApps()" placeholder="Cari aplikasi..." type="search" style="width:100%; background:transparent; border:none; color:var(--text-main); font:inherit; outline:none;">
-    </div>
-   </div>
-  </div>
-  <!-- =========================================================
-         MAIN CONTENT
-    ========================================================== -->
-  <main class="container" id="mainContainer" style="padding-top: 120px;">
-   <!-- =====================================================
-             HOME (Web only)
-        ====================================================== -->
+
+  <main id="main">
+   <!-- ================= HOME ================= -->
    <section class="view-section active" id="homeView">
-    <div class="section-heading">
-     <div>
-      <h2><i class="fa-solid fa-grid-2" style="color:var(--primary-light)"></i> Koleksi Aplikasi</h2>
-      <p>Pilih aplikasi yang ingin Anda gunakan.</p>
-     </div>
-    </div>
-    <!-- SEARCH & FILTER (Web only) -->
-    <div class="controls-wrapper" id="webControls">
-     <div class="search-sort-row">
-      <div class="search-box">
-       <i class="fa-solid fa-magnifying-glass"></i> <input aria-label="Cari aplikasi" autocomplete="off" id="searchInput" oninput="renderApps()" placeholder="Cari nama aplikasi atau deskripsi..." type="search">
+    <div class="hero">
+     <div class="container hero-grid">
+      <div class="hero-copy">
+       <span class="eyebrow"><span class="pulse"></span> Katalog aplikasi independen</span>
+       <h1>Aplikasi yang kamu butuhkan, <span class="text-gradient">siap diunduh.</span></h1>
+       <p class="hero-lead">Kumpulan aplikasi Android dan tools Windows buatan Sayuti. Ringan, tanpa iklan mengganggu, dan bisa langsung dipakai — semua dalam satu katalog yang rapi.</p>
+       <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" type="button" data-open-command>
+         <i class="fa-solid fa-magnifying-glass"></i> Jelajahi katalog
+        </button>
+        <a class="btn btn-secondary btn-lg" href="#favorit" data-view="favorites">
+         <i class="fa-solid fa-heart"></i> Favorit saya
+        </a>
+       </div>
+       <div class="hero-stats">
+        <div class="hero-stat"><strong data-stat-apps>10</strong><span>Aplikasi tersedia</span></div>
+        <div class="hero-stat"><strong data-stat-downloads>6.217</strong><span>Total unduhan</span></div>
+        <div class="hero-stat"><strong data-stat-rating>5.0</strong><span>Rating rata-rata</span></div>
+       </div>
       </div>
-      <select aria-label="Urutkan aplikasi" class="sort-select" id="sortSelect" onchange="renderApps()"> <option value="default"> Terbaru </option> <option value="name-asc"> Nama A - Z </option> <option value="rating-desc"> Rating Tertinggi </option> <option value="downloads-desc"> Unduhan Terbanyak </option> </select>
-     </div>
-     <div aria-label="Filter aplikasi" class="filter-tabs" role="tablist">
-      <button class="filter-btn active" onclick="setCategory('all', this)"><i class="fa-solid fa-border-all"></i> Semua</button>
-      <button class="filter-btn" onclick="setCategory('featured', this)"><i class="fa-solid fa-star"></i> Featured</button>
-      <button class="filter-btn" onclick="setCategory('trending', this)"><i class="fa-solid fa-fire"></i> Trending</button>
-      <button class="filter-btn" onclick="setCategory('android', this)"><i class="fa-brands fa-android"></i> Android</button>
-      <button class="filter-btn" onclick="setCategory('windows', this)"><i class="fa-brands fa-windows"></i> Windows</button>
-      <button class="filter-btn" onclick="setCategory('tools', this)"><i class="fa-solid fa-wrench"></i> Tools</button>
+
+      <div class="hero-visual" aria-hidden="true">
+       <div class="preview-window">
+        <div class="preview-top">
+         <span class="preview-dots"><i></i><i></i><i></i></span>
+         <span class="preview-url"><i class="fa-solid fa-shield-halved"></i> sayuti.my.id</span>
+        </div>
+        <div class="preview-body">
+         <div class="preview-head"><strong>Rekomendasi hari ini</strong><span>Update</span></div>
+         <div class="preview-feature">
+          <div class="app-icon tone-2"><img src="logo_1789563104872_1000267274.jpg" alt="" width="46" height="46" loading="lazy" decoding="async"></div>
+          <div><strong>NETmeter</strong><span>Monitor internet real-time</span></div>
+         </div>
+         <div class="preview-grid">
+          <div class="preview-app">
+           <div class="app-icon"><i class="fa-solid fa-store"></i></div>
+           <div><strong>Toko Sembako</strong><span>Android</span></div>
+          </div>
+          <div class="preview-app">
+           <div class="app-icon tone-4"><i class="fa-solid fa-wrench"></i></div>
+           <div><strong>Resistor</strong><span>Tools</span></div>
+          </div>
+          <div class="preview-app">
+           <div class="app-icon tone-3"><i class="fa-solid fa-database"></i></div>
+           <div><strong>OTG Backup</strong><span>Android</span></div>
+          </div>
+          <div class="preview-app">
+           <div class="app-icon tone-2"><i class="fa-solid fa-laptop-code"></i></div>
+           <div><strong>AutoClicker</strong><span>Windows</span></div>
+          </div>
+         </div>
+         <div class="preview-lines"><i></i><i></i><i></i></div>
+        </div>
+       </div>
+       <div class="float-card float-rating">
+        <i class="fa-solid fa-star"></i>
+        <div><strong>4.9 / 5</strong><small>Rating pengguna</small></div>
+       </div>
+       <div class="float-card float-download">
+        <i class="fa-solid fa-cloud-arrow-down"></i>
+        <div><strong>6.2 rb+</strong><small>Total unduhan</small></div>
+       </div>
+      </div>
      </div>
     </div>
-    <!-- APP GRID -->
-    <div aria-live="polite" class="app-grid" id="appGrid"></div>
-    <!-- EMPTY -->
-    <div class="empty-state" id="emptyState" style="display:none;">
-     <div class="empty-state-icon">
-      <i class="fa-solid fa-box-open"></i>
+
+    <section class="section" id="katalog" aria-labelledby="katalogTitle">
+     <div class="container">
+      <div class="section-head">
+       <div>
+        <span class="eyebrow"><i class="fa-solid fa-grid-2"></i> Koleksi aplikasi</span>
+        <h2 id="katalogTitle">Temukan aplikasi berikutnya</h2>
+        <p>Semua aplikasi dikurasi dan diuji sebelum dipublikasikan.</p>
+       </div>
+       <div class="section-actions">
+        <span class="result-count" id="resultCount" aria-live="polite">10 aplikasi</span>
+        <div class="view-toggle" role="group" aria-label="Tampilan daftar">
+         <button type="button" data-view-mode="grid" aria-pressed="true" aria-label="Tampilan kotak"><i class="fa-solid fa-grip"></i></button>
+         <button type="button" data-view-mode="list" aria-pressed="false" aria-label="Tampilan daftar"><i class="fa-solid fa-list"></i></button>
+        </div>
+       </div>
+      </div>
+
+      <div class="toolbar" role="search">
+       <div class="toolbar-row">
+        <div class="search-field">
+         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+         <input id="searchInput" type="search" placeholder="Cari nama aplikasi, kategori, atau deskripsi..." autocomplete="off" aria-label="Cari aplikasi">
+         <kbd class="search-kbd">Ctrl K</kbd>
+         <button class="search-clear" id="searchClear" type="button" aria-label="Hapus pencarian" hidden><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="toolbar-controls">
+         <label class="select-wrap" for="sortSelect">
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <select id="sortSelect" aria-label="Urutkan aplikasi">
+           <option value="default">Terbaru</option>
+           <option value="name-asc">Nama A–Z</option>
+           <option value="rating-desc">Rating tertinggi</option>
+           <option value="downloads-desc">Unduhan terbanyak</option>
+           <option value="version-desc">Versi terbaru</option>
+          </select>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+         </label>
+        </div>
+       </div>
+       <div class="chip-row" id="categoryChips" role="group" aria-label="Filter kategori">
+        <button class="chip" type="button" data-category="all" aria-pressed="true"><i class="fa-solid fa-border-all"></i> Semua</button>
+        <button class="chip" type="button" data-category="featured" aria-pressed="false"><i class="fa-solid fa-star"></i> Featured</button>
+        <button class="chip" type="button" data-category="trending" aria-pressed="false"><i class="fa-solid fa-fire"></i> Trending</button>
+        <button class="chip" type="button" data-category="android" aria-pressed="false"><i class="fa-brands fa-android"></i> Android</button>
+        <button class="chip" type="button" data-category="windows" aria-pressed="false"><i class="fa-brands fa-windows"></i> Windows</button>
+        <button class="chip" type="button" data-category="tools" aria-pressed="false"><i class="fa-solid fa-wrench"></i> Tools</button>
+       </div>
+      </div>
+
+      <div class="app-grid" id="appGrid" aria-live="polite" aria-busy="true"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+       <div class="empty-icon"><i class="fa-solid fa-box-open"></i></div>
+       <h3>Aplikasi tidak ditemukan</h3>
+       <p>Coba kata kunci lain atau reset filter untuk melihat seluruh katalog.</p>
+       <button class="btn btn-secondary" type="button" id="resetFilters"><i class="fa-solid fa-arrows-rotate"></i> Reset filter</button>
+      </div>
+
+      <noscript>
+       <div class="empty-state" style="margin-top:18px">
+        <h3>JavaScript nonaktif</h3>
+        <p>Katalog interaktif memerlukan JavaScript. Anda tetap bisa membuka halaman aplikasi berikut:</p>
+        <p><a href="app/toko-sembako.html">Toko Sembako</a> · <a href="app/sayuti-autoclicker.html">Sayuti AutoClicker</a> · <a href="app/klikwacepat.html">KlikWaCepat</a> · <a href="app/netmeter.html">NETmeter</a> · <a href="app/nonton.html">Nonton</a> · <a href="app/dopamine-tv.html">Dopamine TV</a> · <a href="app/resistor.html">Resistor</a> · <a href="app/clouda6000-remote.html">CloudA6000 Remote</a> · <a href="app/vidioplayer.html">Vidioplayer</a> · <a href="app/otg-backup-manager.html">OTG Backup Manager</a></p>
+       </div>
+      </noscript>
      </div>
-     <h3>Aplikasi Tidak Ditemukan</h3>
-     <p>Coba gunakan kata kunci atau kategori yang berbeda.</p>
-    </div>
+    </section>
    </section>
-   <!-- =====================================================
-             FAVORITES
-        ====================================================== -->
+
+   <!-- ================= FAVORIT ================= -->
    <section class="view-section" id="favoritesView">
-    <div class="section-heading">
-     <div>
-      <h2><i class="fa-solid fa-heart" style="color:var(--accent-rose)"></i> Aplikasi Favorit</h2>
-      <p>Aplikasi yang Anda simpan untuk akses cepat.</p>
-     </div>
-    </div>
-    <div class="app-grid" id="favoritesGrid"></div>
-   </section>
-   <!-- =====================================================
-             APPS VIEW (App mode default)
-        ====================================================== -->
-   <section class="view-section" id="appsView" style="display:none;">
-    <div aria-live="polite" class="app-grid" id="appsGrid"></div>
-    <div class="empty-state" id="appsEmptyState" style="display:none;">
-     <div class="empty-state-icon"><i class="fa-solid fa-box-open"></i></div>
-     <h3>Tidak Ada Aplikasi</h3>
-     <p>Coba cari dengan kata kunci lain.</p>
-    </div>
-   </section>
-   <!-- =====================================================
-             SETTINGS VIEW (App only)
-        ====================================================== -->
-   <section class="view-section" id="settingsView" style="display:none;">
-    <div class="section-heading">
-     <div>
-      <h2><i class="fa-solid fa-gear" style="color:var(--primary-light)"></i> Pengaturan</h2>
-      <p>Kelola preferensi aplikasi SayutiHub.</p>
-     </div>
-    </div>
-    <div class="settings-list">
-     <div class="setting-item">
-      <div class="setting-info">
-       <i class="fa-solid fa-arrows-rotate" style="color:var(--primary-light); font-size:1.2rem;"></i>
+    <div class="section">
+     <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+       <a href="#katalog" data-view="home">Beranda</a>
+       <i class="fa-solid fa-chevron-right"></i>
+       <span class="current">Favorit</span>
+      </nav>
+      <div class="section-head">
        <div>
-        <strong>Cek Update Aplikasi</strong>
-        <small style="color:var(--text-muted);">Periksa versi terbaru SayutiHub</small>
+        <span class="eyebrow"><i class="fa-solid fa-heart"></i> Koleksi pribadi</span>
+        <h2>Aplikasi favorit</h2>
+        <p>Aplikasi yang kamu simpan untuk akses cepat. Tersimpan di perangkat ini.</p>
+       </div>
+       <div class="section-actions">
+        <button class="btn btn-secondary" type="button" data-view="home"><i class="fa-solid fa-arrow-left"></i> Kembali ke katalog</button>
        </div>
       </div>
-      <button class="nav-btn primary-action" onclick="checkAppUpdate()"><i class="fa-solid fa-download"></i> Cek Sekarang</button>
-     </div>
-     <div class="setting-item">
-      <div class="setting-info">
-       <i class="fa-solid fa-database" style="color:var(--accent-amber); font-size:1.2rem;"></i>
-       <div>
-        <strong>Hapus Cache & Data Lokal</strong>
-        <small style="color:var(--text-muted);">Reset favorit, riwayat unduhan, sesi login</small>
-       </div>
-      </div>
-      <button class="nav-btn" onclick="clearLocalData()"><i class="fa-solid fa-trash"></i> Hapus</button>
-     </div>
-     <div class="setting-item">
-      <div class="setting-info">
-       <i class="fa-solid fa-broom" style="color:var(--accent-rose); font-size:1.2rem;"></i>
-       <div>
-        <strong>Bersihkan Service Worker</strong>
-        <small style="color:var(--text-muted);">Pakai reload halaman dari server</small>
-       </div>
-      </div>
-      <button class="nav-btn" onclick="clearServiceWorker()"><i class="fa-solid fa-refresh"></i> Bersihkan</button>
-     </div>
-     <div class="setting-item">
-      <div class="setting-info">
-       <i class="fa-brands fa-github" style="color:#fff; font-size:1.2rem;"></i>
-       <div>
-        <strong>Buka Repositori GitHub</strong>
-        <small style="color:var(--text-muted);">Lihat source code & lapor issue</small>
-       </div>
-      </div>
-      <a href="https://github.com/sayut303-dot/sayuti.my.id" target="_blank" class="nav-btn"><i class="fa-solid fa-external-link-alt"></i> Buka</a>
-     </div>
-     <div class="setting-item">
-      <div class="setting-info">
-       <i class="fa-solid fa-info-circle" style="color:var(--text-muted); font-size:1.2rem;"></i>
-       <div>
-        <strong>Tentang SayutiHub</strong>
-        <small style="color:var(--text-muted);">Versi <span id="aboutVersion">1.0</span> • Dibuat oleh Sayuti</small>
-       </div>
+      <div class="app-grid" id="favoritesGrid"></div>
+      <div class="empty-state" id="favoritesEmpty" hidden>
+       <div class="empty-icon"><i class="fa-solid fa-heart"></i></div>
+       <h3>Belum ada favorit</h3>
+       <p>Tekan ikon hati pada kartu aplikasi untuk menyimpannya di sini.</p>
+       <button class="btn btn-primary" type="button" data-view="home"><i class="fa-solid fa-magnifying-glass"></i> Jelajahi katalog</button>
       </div>
      </div>
     </div>
    </section>
-   <!-- =====================================================
-             ADMIN (Web only - requires login)
-        ====================================================== -->
-   <section class="view-section" id="adminView">
-    <div class="dashboard-header">
-     <div>
-      <h2 style="font-size:1.15rem; margin:0;"><i class="fa-solid fa-user-shield" style="color:#818cf8"></i> Panel Admin</h2>
-      <p style="margin:5px 0 0; color:var(--text-muted); font-size:.7rem;">Kelola aplikasi dan katalog SayutiHub.</p>
+
+   <!-- ================= ADMIN ================= -->
+   <section class="view-section admin-section" id="adminView">
+    <div class="container">
+     <div class="admin-head">
+      <div>
+       <span class="eyebrow"><i class="fa-solid fa-user-shield"></i> Area administrator</span>
+       <h1>Panel admin</h1>
+       <p>Kelola katalog, pantau statistik, dan perbarui aplikasi.</p>
+      </div>
+      <div class="admin-head-actions">
+       <button class="btn btn-primary" type="button" onclick="openAppFormModal()"><i class="fa-solid fa-plus"></i> Tambah aplikasi</button>
+       <button class="btn btn-secondary" type="button" onclick="exportCatalogJSON()"><i class="fa-solid fa-download"></i> Ekspor JSON</button>
+       <button class="btn btn-ghost" type="button" onclick="logoutAdmin()"><i class="fa-solid fa-arrow-left"></i> Keluar</button>
+      </div>
      </div>
-     <div style="display:flex; gap:7px; flex-wrap:wrap;">
-      <button class="nav-btn primary-action" onclick="openAppFormModal()"><i class="fa-solid fa-plus"></i> Tambah</button>
-      <button class="nav-btn" onclick="switchView('home')"><i class="fa-solid fa-arrow-left"></i> Keluar</button>
+
+     <div class="admin-kpis">
+      <div class="kpi">
+       <div><span class="kpi-label">Total aplikasi</span><div class="kpi-value" id="statTotalApps">0</div><div class="kpi-sub">Di katalog publik</div></div>
+       <div class="kpi-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+      </div>
+      <div class="kpi">
+       <div><span class="kpi-label">Total unduhan</span><div class="kpi-value" id="statTotalDownloads">0</div><div class="kpi-sub">Seluruh aplikasi</div></div>
+       <div class="kpi-icon"><i class="fa-solid fa-download"></i></div>
+      </div>
+      <div class="kpi">
+       <div><span class="kpi-label">Total ulasan</span><div class="kpi-value" id="statTotalReviews">0</div><div class="kpi-sub">Termasuk ulasan baru</div></div>
+       <div class="kpi-icon"><i class="fa-solid fa-comments"></i></div>
+      </div>
+      <div class="kpi">
+       <div><span class="kpi-label">Rating rata-rata</span><div class="kpi-value" id="statAvgRating">—</div><div class="kpi-sub">Dari semua ulasan</div></div>
+       <div class="kpi-icon"><i class="fa-solid fa-star"></i></div>
+      </div>
+     </div>
+
+     <div class="admin-grid">
+      <div class="panel">
+       <div class="panel-head">
+        <div><h2>Unduhan per aplikasi</h2><p class="panel-sub">6 aplikasi dengan unduhan tertinggi</p></div>
+        <i class="fa-solid fa-chart-line" style="color:var(--primary)"></i>
+       </div>
+       <div class="panel-body"><div class="bar-chart" id="chartDownloads"></div></div>
+      </div>
+      <div class="panel">
+       <div class="panel-head">
+        <div><h2>Distribusi kategori</h2><p class="panel-sub">Komposisi katalog saat ini</p></div>
+        <i class="fa-solid fa-border-all" style="color:var(--primary)"></i>
+       </div>
+       <div class="panel-body">
+        <div class="donut-wrap">
+         <div class="donut" id="categoryDonut" aria-hidden="true"><div class="donut-center"><strong id="donutTotal">0</strong><span>Aplikasi</span></div></div>
+         <div class="legend" id="categoryLegend"></div>
+        </div>
+       </div>
+      </div>
+     </div>
+
+     <div class="panel">
+      <div class="panel-head">
+       <div><h2>Daftar aplikasi</h2><p class="panel-sub" id="adminTableCount">0 aplikasi</p></div>
+      </div>
+      <div class="admin-table-toolbar">
+       <div class="admin-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="adminSearch" type="search" placeholder="Cari aplikasi..." aria-label="Cari aplikasi di tabel admin">
+       </div>
+       <select class="admin-select" id="adminCategory" aria-label="Filter kategori tabel admin">
+        <option value="all">Semua kategori</option>
+        <option value="android">Android</option>
+        <option value="windows">Windows</option>
+        <option value="tools">Tools</option>
+       </select>
+       <select class="admin-select" id="adminSort" aria-label="Urutkan tabel admin">
+        <option value="downloads-desc">Unduhan terbanyak</option>
+        <option value="name-asc">Nama A–Z</option>
+        <option value="rating-desc">Rating tertinggi</option>
+        <option value="newest">Terbaru</option>
+       </select>
+      </div>
+      <div class="table-wrap">
+       <table class="data-table">
+        <thead>
+         <tr><th>Aplikasi</th><th>Kategori</th><th>Versi</th><th>Unduhan</th><th>Rating</th><th style="text-align:right">Aksi</th></tr>
+        </thead>
+        <tbody id="adminAppTableBody"></tbody>
+       </table>
+      </div>
      </div>
     </div>
-    <div class="admin-analytics-access" style="margin:0 0 18px;">
-    <div class="dashboard-header">
-     <div>
-      <h2 style="font-size:1.2rem; margin:0;"><i class="fa-solid fa-chart-line" style="color:var(--primary-light)"></i> Analisis Sistem</h2>
-      <p style="margin:5px 0 0; color:var(--text-muted); font-size:.72rem;">Statistik aktivitas SayutiHub.</p>
+   </section>
+
+   <!-- ================= MODE APLIKASI (WebView) ================= -->
+   <section class="view-section" id="appsView">
+    <div class="section">
+     <div class="container">
+      <div class="app-grid" id="appsGrid"></div>
+      <div class="empty-state" id="appsEmptyState" hidden>
+       <div class="empty-icon"><i class="fa-solid fa-box-open"></i></div>
+       <h3>Tidak ada aplikasi</h3>
+       <p>Coba cari dengan kata kunci lain.</p>
+      </div>
      </div>
     </div>
-    <div class="stats-grid">
-     <div class="stat-card">
-      <h4>TOTAL APLIKASI</h4>
-      <div class="val" id="statTotalApps">0</div>
+   </section>
+
+   <!-- ================= PENGATURAN (mode aplikasi) ================= -->
+   <section class="view-section" id="settingsView">
+    <div class="section">
+     <div class="container">
+      <div class="section-head">
+       <div><span class="eyebrow"><i class="fa-solid fa-gear"></i> Preferensi</span><h2>Pengaturan</h2><p>Kelola aplikasi dan data lokal SayutiHub.</p></div>
+      </div>
+      <div class="settings-list">
+       <div class="setting-item">
+        <div class="setting-info">
+         <i class="fa-solid fa-arrows-rotate"></i>
+         <div><strong>Cek update aplikasi</strong><small>Periksa versi terbaru SayutiHub.</small></div>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" onclick="checkAppUpdate(event)"><i class="fa-solid fa-download"></i> Cek</button>
+       </div>
+       <div class="setting-item">
+        <div class="setting-info">
+         <i class="fa-solid fa-database"></i>
+         <div><strong>Hapus data lokal</strong><small>Reset favorit, penghitung unduhan, dan sesi admin.</small></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" type="button" onclick="clearLocalData()"><i class="fa-solid fa-trash"></i> Hapus</button>
+       </div>
+       <div class="setting-item">
+        <div class="setting-info">
+         <i class="fa-solid fa-broom"></i>
+         <div><strong>Bersihkan cache</strong><small>Muat ulang aset terbaru dari server.</small></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" type="button" onclick="clearServiceWorker()"><i class="fa-solid fa-refresh"></i> Bersihkan</button>
+       </div>
+       <div class="setting-item">
+        <div class="setting-info">
+         <i class="fa-brands fa-github"></i>
+         <div><strong>Repositori GitHub</strong><small>Lihat source code dan laporkan masalah.</small></div>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/sayut303-dot/sayuti.my.id" target="_blank" rel="noopener"><i class="fa-solid fa-external-link-alt"></i> Buka</a>
+       </div>
+       <div class="setting-item">
+        <div class="setting-info">
+         <i class="fa-solid fa-info-circle"></i>
+         <div><strong>Tentang SayutiHub</strong><small>Versi <span id="aboutVersion">3.0</span> · Dibuat oleh Sayuti.</small></div>
+        </div>
+       </div>
+      </div>
      </div>
-     <div class="stat-card">
-      <h4>TOTAL UNDUHAN</h4>
-      <div class="val" id="statTotalDownloads">0</div>
-     </div>
-     <div class="stat-card">
-      <h4>TOTAL ULASAN</h4>
-      <div class="val" id="statTotalReviews">0</div>
-     </div>
-    </div>
-   </div>
-   <div class="admin-table-wrapper">
-     <table>
-      <thead>
-       <tr>
-        <th>Aplikasi</th>
-        <th>Kategori</th>
-        <th>Versi</th>
-        <th>Unduhan</th>
-        <th>Aksi</th>
-       </tr>
-      </thead>
-      <tbody id="adminAppTableBody"></tbody>
-     </table>
     </div>
    </section>
   </main>
-  <!-- =========================================================
-         BOTTOM NAV (App only)
-    ========================================================== -->
-  <nav id="bottomNav" class="bottom-nav" style="display:none;" aria-label="Navigasi bawah aplikasi"></nav>
-  <!-- =========================================================
-         DETAIL MODAL
-    ========================================================== -->
-  <div aria-labelledby="detailTitle" aria-modal="true" class="modal-overlay" id="detailModal" onclick="closeModal(event, 'detailModal')" role="dialog">
-   <div class="modal-container">
-    <button aria-label="Tutup" class="modal-close" onclick="closeModalDirect('detailModal')"><i class="fa-solid fa-xmark"></i></button>
-    <div style="display:flex; align-items:center; gap:13px; margin-bottom:14px; padding-right:30px;">
-     <div class="app-icon" id="detailIcon" style="width:58px; height:58px; font-size:1.6rem;"></div>
-     <div>
-      <h2 id="detailTitle" style="font-size:1.15rem; margin:0 0 4px;"></h2>
-      <div style="font-size:.68rem; color:var(--text-muted);">Versi: <span id="detailVersion" style="color:var(--text-main);"></span> &nbsp;•&nbsp; Format: <span id="detailFormat" style="color:var(--text-main);"></span> &nbsp;•&nbsp; Unduhan: <span id="detailDownloads" style="color:var(--text-main);"></span>x</div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer web-only" id="pageFooter">
+   <div class="container">
+    <div class="footer-grid">
+     <div class="footer-brand">
+      <a class="brand" href="./">
+       <img class="brand-logo" src="assets/logo.svg" width="38" height="38" alt="">
+       <span class="brand-text"><strong>SayutiHub</strong><small>Digital App Directory</small></span>
+      </a>
+      <p>Katalog aplikasi independen buatan Sayuti. Dibangun ringan, cepat, dan tanpa iklan agar kamu bisa langsung menemukan yang dibutuhkan.</p>
+     </div>
+     <div class="footer-col">
+      <h3>Produk</h3>
+      <ul>
+       <li><a href="#katalog" data-view="home">Katalog aplikasi</a></li>
+       <li><a href="#favorit" data-view="favorites">Favorit saya</a></li>
+      </ul>
+     </div>
+     <div class="footer-col">
+      <h3>Lainnya</h3>
+      <ul>
+       <li><a href="https://github.com/sayut303-dot/sayuti.my.id" target="_blank" rel="noopener">GitHub</a></li>
+       <li><a href="https://github.com/sayut303-dot/sayuti.my.id/issues" target="_blank" rel="noopener">Laporkan masalah</a></li>
+       <li><button type="button" onclick="openAdminLoginModal()">Panel admin</button></li>
+      </ul>
      </div>
     </div>
-    <p id="detailDesc" style="color:var(--text-muted); font-size:.82rem; line-height:1.65; margin-bottom:14px;"></p>
-    <div style="background:rgba(15,23,42,.65); padding:12px; border-radius:12px; margin-bottom:14px; font-size:.75rem; color:var(--text-muted); border:1px solid rgba(255,255,255,.05);">
-     <strong style="color:var(--text-soft);"> <i class="fa-solid fa-list-check"></i> Changelog </strong>
-     <p id="detailChangelog" style="margin:5px 0 0;"></p>
-    </div>
-    <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:17px;">
-     <a class="btn-download" href="#" id="detailDownloadBtn"> <i class="fa-solid fa-download"></i> Unduh Sekarang </a>
-     <button aria-label="Bagikan aplikasi" class="nav-btn" onclick="openShareModal()"><i class="fa-solid fa-qrcode"></i></button>
-    </div>
-    <!-- REVIEWS -->
-    <div style="border-top:1px solid var(--border-color); padding-top:15px;">
-     <h4 style="margin:0 0 9px; font-size:.88rem;"><i class="fa-solid fa-star-half-stroke" style="color:#fbbf24;"></i> Ulasan Pengguna</h4>
-     <div style="background:rgba(15,23,42,.45); padding:11px; border-radius:12px; margin-bottom:12px; display:flex; flex-direction:column; gap:7px; border:1px solid rgba(255,255,255,.05);">
-      <div id="starPicker" style="display:flex; gap:6px; font-size:1rem; color:#fbbf24; cursor:pointer;">
-       <i class="fa-solid fa-star" onclick="setRating(1)"></i> <i class="fa-solid fa-star" onclick="setRating(2)"></i> <i class="fa-solid fa-star" onclick="setRating(3)"></i> <i class="fa-solid fa-star" onclick="setRating(4)"></i> <i class="fa-solid fa-star" onclick="setRating(5)"></i>
-      </div>
-      <input class="form-control" id="reviewName" maxlength="30" placeholder="Nama Anda..." type="text"> <textarea class="form-control" id="reviewComment" maxlength="150" placeholder="Bagikan pengalaman Anda..." rows="3"></textarea>
-      <button class="nav-btn primary-action" onclick="submitReview()" style="align-self:flex-end;"><i class="fa-solid fa-paper-plane"></i> Kirim Ulasan</button>
-     </div>
-     <div id="reviewsList" style="display:flex; flex-direction:column; gap:7px; max-height:180px; overflow-y:auto;"></div>
+    <div class="footer-bottom">
+     <span>© <span id="copyrightYear">2026</span> SayutiHub. Semua hak dilindungi.</span>
+     <span class="status"><i></i> Semua sistem normal</span>
     </div>
    </div>
-  </div>
-  <!-- =========================================================
-         ADMIN LOGIN
-    ========================================================== -->
-  <div aria-modal="true" class="modal-overlay" id="adminLoginModal" onclick="closeModal(event, 'adminLoginModal')" role="dialog">
-   <div class="modal-container" style="max-width:380px;">
-    <button class="modal-close" onclick="closeModalDirect('adminLoginModal')"><i class="fa-solid fa-xmark"></i></button>
-    <div style="width:50px; height:50px; display:grid; place-items:center; border-radius:15px; background:rgba(99,102,241,.1); color:#818cf8; margin-bottom:12px;">
-     <i class="fa-solid fa-user-shield"></i>
-    </div>
-    <h3 style="margin:0 0 5px; font-size:1.1rem;">Login Admin</h3>
-    <p style="color:var(--text-muted); font-size:.72rem; margin:0 0 17px;">Masukkan PIN administrator untuk melanjutkan.</p>
-    <div class="form-group">
-     <label for="adminPinInput"> PIN Administrator </label> <input autocomplete="current-password" class="form-control" id="adminPinInput" placeholder="Masukkan PIN..." type="password">
-    </div>
-    <button class="nav-btn primary-action" onclick="verifyAdminLogin()" style="width:100%; justify-content:center; min-height:44px;"><i class="fa-solid fa-right-to-bracket"></i> Masuk ke Panel</button>
-   </div>
-  </div>
-  <!-- =========================================================
-         QUICK APK UPDATE MODAL
-    ========================================================== -->
-  <div aria-modal="true" class="modal-overlay" id="quickApkModal" onclick="closeModal(event, 'quickApkModal')" role="dialog">
-   <div class="modal-container" style="max-width:440px;">
-    <button class="modal-close" onclick="closeModalDirect('quickApkModal')"><i class="fa-solid fa-xmark"></i></button>
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
-     <div style="width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:white;background:linear-gradient(135deg,#6366f1,#8b5cf6);"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-     <div>
-      <h3 style="margin:0;font-size:1rem;">Update Aplikasi</h3>
-      <p style="margin:4px 0 0;color:var(--text-muted);font-size:.75rem;">Aplikasi: <strong id="quickApkAppTitle">-</strong></p>
-     </div>
-    </div>
-    <p style="color:var(--text-muted);font-size:.8rem;line-height:1.6;">Pilih APK terbaru, logo baru, atau keduanya. Jika logo tidak dipilih, logo lama tetap digunakan. Tautan unduhan APK tidak berubah.</p>
-    <div id="quickApkProgressWrap" style="display:none;margin:0 0 15px;padding:12px;border:1px solid rgba(129,140,248,.28);border-radius:12px;background:rgba(99,102,241,.08);">
-     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
-      <span id="quickApkProgressStatus" role="status" aria-live="polite" style="font-size:.76rem;color:var(--text-soft);">Menunggu upload...</span>
-      <strong id="quickApkProgressPercent" style="font-size:.85rem;color:#a5b4fc;">0%</strong>
-     </div>
-     <div style="height:8px;overflow:hidden;border-radius:999px;background:rgba(148,163,184,.18);">
-      <div id="quickApkProgressBar" role="progressbar" aria-label="Progres upload APK" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#6366f1,#22d3ee);transition:width .15s ease;"></div>
-     </div>
-     <small style="display:block;margin-top:7px;color:var(--text-muted);font-size:.68rem;">Progres mencakup upload APK/logo dan penyimpanan katalog.</small>
-    </div>
-    <div class="form-group">
-     <label for="quickApkFile">File APK terbaru</label>
-     <input accept=".apk,application/vnd.android.package-archive" class="form-control" id="quickApkFile" type="file">
-    </div>
-     <div class="form-group">
-      <label for="quickApkIconFile">Logo / gambar aplikasi baru (opsional)</label>
-      <input accept="image/png,image/jpeg,image/webp,image/svg+xml" class="form-control" id="quickApkIconFile" type="file">
-      <small style="display:block;margin-top:6px;color:var(--text-muted);font-size:.7rem;">PNG, JPG, WebP, atau SVG · Maksimal 5 MB</small>
-     </div>
-    <button class="nav-btn primary-action" onclick="uploadApkOnly()" style="width:100%;justify-content:center;min-height:45px;"><i class="fa-solid fa-upload"></i> Upload dan Simpan Pembaruan</button>
-   </div>
-  </div>
-  <!-- =========================================================
-         APP FORM MODAL
-    ========================================================== -->
-  <div aria-modal="true" class="modal-overlay" id="appFormModal" onclick="closeModal(event, 'appFormModal')" role="dialog">
-   <div class="modal-container">
-    <button class="modal-close" onclick="closeModalDirect('appFormModal')"><i class="fa-solid fa-xmark"></i></button>
-    <div style="display:flex; align-items:center; gap:10px; margin-bottom:17px; padding-right:30px;">
-     <div style="width:42px; height:42px; display:grid; place-items:center; border-radius:12px; color:white; background:linear-gradient(135deg, #6366f1, #8b5cf6);">
-      <i class="fa-solid fa-cloud-arrow-up"></i>
-     </div>
-     <div>
-      <h3 id="formModalTitle" style="margin:0; font-size:1rem;">Tambah Aplikasi</h3>
-      <p style="margin:3px 0 0; color:var(--text-muted); font-size:.68rem;">Tambahkan aplikasi ke katalog.</p>
-     </div>
-    </div>
-    <input id="editAppId" type="hidden">
-    <div id="appFormProgressWrap" style="display:none;margin:0 0 15px;padding:12px;border:1px solid rgba(129,140,248,.28);border-radius:12px;background:rgba(99,102,241,.08);">
-     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
-      <span id="appFormProgressStatus" role="status" aria-live="polite" style="font-size:.76rem;color:var(--text-soft);">Menunggu proses...</span>
-      <strong id="appFormProgressPercent" style="font-size:.85rem;color:#a5b4fc;">0%</strong>
-     </div>
-     <div style="height:8px;overflow:hidden;border-radius:999px;background:rgba(148,163,184,.18);">
-      <div id="appFormProgressBar" role="progressbar" aria-label="Progres tambah aplikasi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#6366f1,#22d3ee);transition:width .15s ease;"></div>
-     </div>
-     <small style="display:block;margin-top:7px;color:var(--text-muted);font-size:.68rem;">Menampilkan proses membaca file, upload APK/logo, dan sinkronisasi katalog.</small>
-    </div>
-    <div class="form-group">
-     <label> Nama Aplikasi </label> <input class="form-control" id="inputTitle" placeholder="Contoh: Sayuti Store" type="text">
-    </div>
-    <div class="form-group">
-     <label> Kategori </label> <select class="form-control" id="inputCategory"> <option value="android"> Android </option> <option value="windows"> Windows </option> <option value="tools"> Tools </option> </select>
-    </div>
-    <div class="form-group">
-     <label> Status </label> <select class="form-control" id="inputStatus"> <option value=""> Normal </option> <option value="Featured"> Featured </option> <option value="Trending"> Trending </option> <option value="New"> New </option> </select>
-    </div>
-    <div class="form-group">
-     <label> Icon FontAwesome </label> <input class="form-control" id="inputIcon" placeholder="fa-store" type="text">
-    </div>
-    <div class="form-group">
-     <label> Upload Logo / Ikon </label> <input accept="image/png,image/jpeg,image/webp,image/svg+xml" class="form-control" id="inputIconFile" type="file">
-    </div>
-    <div class="form-group">
-     <label> Deskripsi Singkat </label> <input class="form-control" id="inputShortDesc" placeholder="Ringkasan aplikasi..." type="text">
-    </div>
-    <div class="form-group">
-     <label> Deskripsi Lengkap </label> <textarea class="form-control" id="inputFullDesc" placeholder="Jelaskan fungsi dan fitur aplikasi..." rows="3"></textarea>
-    </div>
-    <div class="form-group">
-     <label> Versi & Format </label>
-     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-      <input class="form-control" id="inputVersion" placeholder="v1.0.0" type="text"> <input class="form-control" id="inputFormat" placeholder="APK / 15 MB" type="text">
-     </div>
-    </div>
-    <div class="form-group">
-     <label> File APK </label> <input accept=".apk" class="form-control" id="inputApkFile" type="file"> <small style="display:block; margin-top:5px; color:#64748b; font-size:.62rem;"> Gunakan file APK jika ingin mengunggah aplikasi langsung dari panel. </small>
-    </div>
-    <div class="form-group">
-     <label> URL Unduhan </label> <input class="form-control" id="inputDownloadUrl" placeholder="Nonton.apk atau https://..." type="text" inputmode="url">
-    </div>
-    <div class="form-group">
-     <label> Changelog </label> <input class="form-control" id="inputChangelog" placeholder="Pembaruan versi terbaru..." type="text">
-    </div>
-    <button class="nav-btn primary-action" onclick="saveAppFromForm()" style="width:100%; justify-content:center; min-height:45px; margin-top:5px;"><i class="fa-solid fa-floppy-disk"></i> Simpan Aplikasi</button>
-   </div>
-  </div>
-  <!-- =========================================================
-         SHARE / QR MODAL
-    ========================================================== -->
-  <div aria-modal="true" class="modal-overlay" id="shareModal" onclick="closeModal(event, 'shareModal')" role="dialog">
-   <div class="modal-container" style="max-width:360px; text-align:center;">
-    <button class="modal-close" onclick="closeModalDirect('shareModal')"><i class="fa-solid fa-xmark"></i></button>
-    <div style="width:48px; height:48px; display:grid; place-items:center; margin:0 auto 10px; border-radius:14px; color:#818cf8; background:rgba(99,102,241,.1);">
-     <i class="fa-solid fa-qrcode"></i>
-    </div>
-    <h3 id="shareAppTitle" style="margin:0 0 5px; font-size:1.05rem;">Bagikan Aplikasi</h3>
-    <p style="margin:0 0 15px; color:var(--text-muted); font-size:.7rem;">Scan QR Code untuk membuka halaman aplikasi.</p>
-    <div id="qrcodeContainer" style="background:#fff; padding:12px; border-radius:14px; display:inline-block; margin-bottom:14px; box-shadow:0 15px 35px rgba(0,0,0,.25);">
-     <img alt="QR Code aplikasi" id="qrImg" width="170" height="170" decoding="async" style="width:170px; height:170px; display:block; background:#fff;">
-    </div>
-    <button class="nav-btn primary-action" onclick="copyAppShareLink()" style="width:100%; justify-content:center; min-height:44px;"><i class="fa-solid fa-copy"></i> Salin Tautan</button>
-   </div>
-  </div>
-  <!-- =========================================================
-         TOAST
-    ========================================================== -->
-  <div aria-live="polite" class="toast" id="toast" role="status">
-   <i class="fa-solid fa-circle-check"></i> <span id="toastMsg"> Berhasil! </span>
-  </div>
-  <!-- =========================================================
-         FOOTER (Web only)
-    ========================================================== -->
-  <footer id="pageFooter">
-     <p>© 2026 <strong>SayutiHub</strong>. Semua hak dilindungi.</p>
-     <p style="margin-top:5px; opacity:.65;">Built for a faster digital experience.</p>
   </footer>
-  <!-- =========================================================
-         PWA SERVICE WORKER REGISTRATION
-    ========================================================== -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js')
-          .then(reg => console.log('[SW] Registered:', reg.scope))
-          .catch(err => console.error('[SW] Registration failed:', err));
-      });
-    }
-  </script>
-  <!-- =========================================================
-         APP vs WEB DETECTION & INIT
-    ========================================================== -->
-  <script>
-    (function() {
-      // Detect if running in SayutiHub Android WebView app
-      function isSayutiHubApp() {
-        var ua = navigator.userAgent || '';
-        if (ua.indexOf('SayutiHub/') !== -1) return true;
-        if (/Android/.test(ua) && /wv/.test(ua) && !/Chrome/.test(ua)) {
-          return true;
-        }
-        return false;
-      }
 
-      var isApp = isSayutiHubApp();
-      window.isSayutiHubApp = isApp;
+  <!-- ================= DRAWER & BOTTOM NAV (mode aplikasi) ================= -->
+  <div class="app-drawer" id="appDrawer" aria-hidden="true">
+   <div class="app-drawer-backdrop" data-close-drawer></div>
+   <div class="app-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu aplikasi">
+    <div class="app-drawer-header">
+     <div class="brand">
+      <img class="brand-logo" src="assets/logo.svg" width="34" height="34" alt="">
+      <span class="brand-text"><strong>SayutiHub</strong><small id="appVersion">3.0</small></span>
+     </div>
+     <button class="icon-btn" type="button" data-close-drawer aria-label="Tutup menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="app-drawer-menu" id="appDrawerMenu" aria-label="Menu aplikasi"></nav>
+    <div class="app-drawer-footer">SayutiHub v<span id="aboutVersionApp">3.0</span></div>
+   </div>
+  </div>
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi bawah"></nav>
 
-      function applyAppWebUI() {
-        var topNav = document.getElementById('topNav');
-        var appHeader = document.getElementById('appHeader');
-        var appSearchBar = document.getElementById('appSearchBar');
-        var bottomNav = document.getElementById('bottomNav');
-        var downloadBtn = document.getElementById('downloadAppBtn');
-        var mainHeader = document.getElementById('mainHeader');
-        var webControls = document.getElementById('webControls');
-        var mainContainer = document.getElementById('mainContainer');
-        var homeView = document.getElementById('homeView');
-        var appsView = document.getElementById('appsView');
-        var pageFooter = document.getElementById('pageFooter');
+  <!-- ================= MODAL DETAIL ================= -->
+  <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" onclick="closeModal(event, 'detailModal')">
+   <div class="modal-container modal-lg">
+    <button class="modal-close" type="button" onclick="closeModalDirect('detailModal')" aria-label="Tutup detail"><i class="fa-solid fa-xmark"></i></button>
+    <div class="detail-modal-head">
+     <div class="app-icon" id="detailIcon"></div>
+     <div>
+      <h2 id="detailTitle">Detail aplikasi</h2>
+      <div class="detail-modal-meta">
+       <span><i class="fa-solid fa-code-branch"></i> <span id="detailVersion">—</span></span>
+       <span><i class="fa-solid fa-floppy-disk"></i> <span id="detailFormat">—</span></span>
+       <span><i class="fa-solid fa-download"></i> <span id="detailDownloads">0</span> unduhan</span>
+      </div>
+     </div>
+    </div>
+    <p class="detail-modal-desc" id="detailDesc"></p>
+    <div class="detail-modal-box">
+     <strong><i class="fa-solid fa-list-check"></i> Changelog</strong>
+     <p id="detailChangelog"></p>
+    </div>
+    <div class="detail-modal-actions">
+     <a class="btn btn-primary" id="detailDownloadBtn" href="#"><i class="fa-solid fa-download"></i> Unduh sekarang</a>
+     <button class="btn btn-secondary icon-only" type="button" onclick="openShareModal()" aria-label="Bagikan aplikasi"><i class="fa-solid fa-qrcode"></i></button>
+    </div>
+    <a class="detail-modal-link" id="detailPageLink" href="#"><i class="fa-solid fa-arrow-right"></i> Buka halaman aplikasi</a>
 
-        if (isApp) {
-          // APP MODE
-          if (topNav) topNav.style.display = 'none';
-          if (appHeader) appHeader.style.display = 'block';
-          if (appSearchBar) appSearchBar.style.display = 'block';
-          if (bottomNav) bottomNav.style.display = 'flex';
-          if (downloadBtn) downloadBtn.style.display = 'none';
-          if (mainHeader) mainHeader.style.display = 'none';
-          if (webControls) webControls.style.display = 'none';
-          if (mainContainer) mainContainer.style.paddingTop = '110px'; // header(56) + search(54)
-          if (homeView) homeView.style.display = 'none';
-          if (appsView) appsView.style.display = 'block';
-          if (pageFooter) pageFooter.style.display = 'none';
+    <div class="review-summary" style="margin-top:18px">
+     <div class="rating-big">
+      <strong id="detailRatingAvg">0.0</strong>
+      <div class="stars" id="detailRatingStars"></div>
+      <small id="detailRatingCount">Belum ada ulasan</small>
+     </div>
+     <div class="rating-bars" id="detailRatingBars"></div>
+    </div>
 
-          // Load app menu from GitHub
-          loadAppMenu();
-          // Render bottom nav
-          renderBottomNav();
-          // Switch to apps view by default
-          switchView('apps');
-        } else {
-          // WEB MODE
-          if (topNav) topNav.style.display = 'flex';
-          if (appHeader) appHeader.style.display = 'none';
-          if (appSearchBar) appSearchBar.style.display = 'none';
-          if (bottomNav) bottomNav.style.display = 'none';
-          if (downloadBtn) downloadBtn.style.display = 'inline-flex';
-          if (mainHeader) mainHeader.style.display = '';
-          if (webControls) webControls.style.display = '';
-          if (mainContainer) mainContainer.style.paddingTop = '120px';
-          if (homeView) homeView.style.display = 'block';
-          if (appsView) appsView.style.display = 'none';
-          if (pageFooter) pageFooter.style.display = 'block';
-        }
-      }
+    <form class="review-form" id="modalReviewForm" novalidate>
+     <h3><i class="fa-solid fa-pen"></i> Tulis ulasan</h3>
+     <div class="rating-input" id="modalRatingInput" role="radiogroup" aria-label="Pilih rating">
+      <button type="button" data-rating="1" aria-label="1 bintang"><i class="fa-solid fa-star"></i></button>
+      <button type="button" data-rating="2" aria-label="2 bintang"><i class="fa-solid fa-star"></i></button>
+      <button type="button" data-rating="3" aria-label="3 bintang"><i class="fa-solid fa-star"></i></button>
+      <button type="button" data-rating="4" aria-label="4 bintang"><i class="fa-solid fa-star"></i></button>
+      <button type="button" data-rating="5" aria-label="5 bintang"><i class="fa-solid fa-star"></i></button>
+     </div>
+     <div class="form-group" style="margin-top:0">
+      <input class="form-control" id="reviewName" type="text" maxlength="40" placeholder="Nama kamu" autocomplete="nickname" required>
+     </div>
+     <div class="form-group">
+      <textarea class="form-control" id="reviewComment" maxlength="500" rows="3" placeholder="Ceritakan pengalamanmu memakai aplikasi ini..." required></textarea>
+     </div>
+     <div class="form-error" id="reviewError" hidden></div>
+     <div class="review-form-footer">
+      <span class="form-note">Ulasan disimpan di perangkat ini.</span>
+      <button class="btn btn-primary btn-sm" type="submit"><i class="fa-solid fa-paper-plane"></i> Kirim ulasan</button>
+     </div>
+    </form>
 
-      // Load app menu from menu-app.json
-      async function loadAppMenu() {
-        try {
-          var res = await fetch('menu-app.json?v=' + Date.now());
-          var data = await res.json();
-          window.appMenuData = data;
-          window.appMenuVersion = data.version;
-          // Update version displays
-          var vEls = document.querySelectorAll('#appVersion, #aboutVersion');
-          vEls.forEach(function(el) { el.textContent = data.version || '1.0'; });
-        } catch (e) {
-          console.warn('Failed to load app menu:', e);
-          // Fallback menu
-          window.appMenuData = {
-            menu: [
-              {id:'home', label:'Beranda', icon:'fa-house', action:'view:home'},
-              {id:'apps', label:'Aplikasi', icon:'fa-cubes-stacked', action:'view:apps'},
-              {id:'favorites', label:'Favorit', icon:'fa-heart', action:'view:favorites', badge:'favCount'},
-              {id:'updates', label:'Cek Update', icon:'fa-arrows-rotate', action:'checkUpdate'},
-              {id:'github', label:'Repo GitHub', icon:'fa-brands fa-github', action:'url:https://github.com/sayut303-dot/sayuti.my.id', external:true},
-              {id:'settings', label:'Pengaturan', icon:'fa-gear', action:'view:settings'}
-            ],
-            appConfig: { showHero: false, showFilterTabs: false, showSearch: true, defaultView: 'apps', compactCards: true }
-          };
-        }
-      }
+    <div class="review-toolbar">
+     <h3>Ulasan pengguna</h3>
+     <select id="modalReviewSort" aria-label="Urutkan ulasan">
+      <option value="newest">Terbaru</option>
+      <option value="rating-desc">Rating tertinggi</option>
+      <option value="rating-asc">Rating terendah</option>
+     </select>
+    </div>
+    <div class="review-list" id="reviewsList"></div>
+   </div>
+  </div>
 
-      // Render bottom navigation from menu
-      function renderBottomNav() {
-        var bottomNav = document.getElementById('bottomNav');
-        var drawerMenu = document.getElementById('appDrawerMenu');
-        if (!bottomNav || !window.appMenuData) return;
+  <!-- ================= MODAL LOGIN ADMIN ================= -->
+  <div class="modal-overlay" id="adminLoginModal" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle" onclick="closeModal(event, 'adminLoginModal')">
+   <div class="modal-container modal-sm">
+    <button class="modal-close" type="button" onclick="closeModalDirect('adminLoginModal')" aria-label="Tutup login"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-icon"><i class="fa-solid fa-user-shield"></i></div>
+    <h3 class="modal-title" id="adminLoginTitle">Login admin</h3>
+    <p class="modal-lead">Masukkan PIN administrator untuk mengelola katalog.</p>
+    <div class="form-group" style="margin-top:18px">
+     <label for="adminPinInput">PIN administrator</label>
+     <input class="form-control" id="adminPinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••" data-autofocus>
+    </div>
+    <button class="btn btn-primary btn-block" type="button" id="adminLoginBtn" onclick="verifyAdminLogin()" style="margin-top:4px"><i class="fa-solid fa-right-to-bracket"></i> Masuk ke panel</button>
+   </div>
+  </div>
 
-        var menu = window.appMenuData.menu || [];
-        var html = '';
-        var drawerHtml = '';
+  <!-- ================= MODAL UPDATE APK ================= -->
+  <div class="modal-overlay" id="quickApkModal" role="dialog" aria-modal="true" aria-labelledby="quickApkTitle" onclick="closeModal(event, 'quickApkModal')">
+   <div class="modal-container">
+    <button class="modal-close" type="button" onclick="closeModalDirect('quickApkModal')" aria-label="Tutup upload"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+    <h3 class="modal-title" id="quickApkTitle">Perbarui aplikasi</h3>
+    <p class="modal-lead">Aplikasi: <strong id="quickApkAppTitle">—</strong>. Pilih APK terbaru, logo baru, atau keduanya.</p>
+    <div class="progress-wrap" id="quickApkProgressWrap">
+     <div class="progress-head"><span class="progress-status" id="quickApkProgressStatus" role="status" aria-live="polite">Menunggu upload...</span><strong class="progress-percent" id="quickApkProgressPercent">0%</strong></div>
+     <div class="progress-track"><div class="progress-bar" id="quickApkProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
+    </div>
+    <div class="form-group"><label for="quickApkFile">File APK terbaru</label><input class="form-control" id="quickApkFile" type="file" accept=".apk,application/vnd.android.package-archive"></div>
+    <div class="form-group"><label for="quickApkIconFile">Logo baru (opsional)</label><input class="form-control" id="quickApkIconFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><small>PNG, JPG, WebP, atau SVG · maksimal 5 MB.</small></div>
+    <button class="btn btn-primary btn-block" type="button" onclick="uploadApkOnly()"><i class="fa-solid fa-upload"></i> Upload dan simpan</button>
+   </div>
+  </div>
 
-        menu.forEach(function(item, index) {
-          var badgeHtml = item.badge ? '<span id="' + item.badge + '" class="nav-badge">0</span>' : '';
-          var isExternal = item.external === true;
-          var onclick = isExternal
-            ? 'window.open("' + item.action.replace('url:', '') + '", "_blank")'
-            : item.action.indexOf('view:') === 0
-              ? 'closeAppDrawer(); switchView("' + item.action.replace('view:', '') + '")'
-              : item.action.indexOf('checkUpdate') === 0
-                ? 'closeAppDrawer(); checkAppUpdate()'
-                : 'closeAppDrawer();';
+  <!-- ================= MODAL FORM APLIKASI ================= -->
+  <div class="modal-overlay" id="appFormModal" role="dialog" aria-modal="true" aria-labelledby="formModalTitle" onclick="closeModal(event, 'appFormModal')">
+   <div class="modal-container modal-lg">
+    <button class="modal-close" type="button" onclick="closeModalDirect('appFormModal')" aria-label="Tutup form"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+    <h3 class="modal-title" id="formModalTitle">Tambah aplikasi</h3>
+    <p class="modal-lead">Lengkapi informasi aplikasi. Perubahan disinkronkan ke katalog publik.</p>
+    <input id="editAppId" type="hidden">
+    <div class="progress-wrap" id="appFormProgressWrap">
+     <div class="progress-head"><span class="progress-status" id="appFormProgressStatus" role="status" aria-live="polite">Menunggu proses...</span><strong class="progress-percent" id="appFormProgressPercent">0%</strong></div>
+     <div class="progress-track"><div class="progress-bar" id="appFormProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
+    </div>
+    <div class="form-group"><label for="inputTitle">Nama aplikasi</label><input class="form-control" id="inputTitle" type="text" placeholder="Contoh: Sayuti Store" required></div>
+    <div class="form-grid">
+     <div class="form-group"><label for="inputCategory">Kategori</label><select class="form-control" id="inputCategory"><option value="android">Android</option><option value="windows">Windows</option><option value="tools">Tools</option></select></div>
+     <div class="form-group"><label for="inputStatus">Status</label><select class="form-control" id="inputStatus"><option value="">Normal</option><option value="Featured">Featured</option><option value="Trending">Trending</option><option value="New">New</option><option value="Updated">Updated</option></select></div>
+    </div>
+    <div class="form-grid">
+     <div class="form-group"><label for="inputIcon">Ikon Font Awesome</label><input class="form-control" id="inputIcon" type="text" placeholder="fa-store"><small>Kosongkan jika memakai logo gambar.</small></div>
+     <div class="form-group"><label for="inputIconFile">Upload logo</label><input class="form-control" id="inputIconFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></div>
+    </div>
+    <div class="form-group"><label for="inputShortDesc">Deskripsi singkat</label><input class="form-control" id="inputShortDesc" type="text" placeholder="Ringkasan satu baris..."></div>
+    <div class="form-group"><label for="inputFullDesc">Deskripsi lengkap</label><textarea class="form-control" id="inputFullDesc" rows="4" placeholder="Jelaskan fungsi dan fitur aplikasi..."></textarea></div>
+    <div class="form-grid">
+     <div class="form-group"><label for="inputVersion">Versi</label><input class="form-control" id="inputVersion" type="text" placeholder="v1.0.0"></div>
+     <div class="form-group"><label for="inputFormat">Format</label><input class="form-control" id="inputFormat" type="text" placeholder="APK File"></div>
+    </div>
+    <div class="form-grid">
+     <div class="form-group"><label for="inputApkFile">File APK (opsional)</label><input class="form-control" id="inputApkFile" type="file" accept=".apk"></div>
+     <div class="form-group"><label for="inputDownloadUrl">URL unduhan</label><input class="form-control" id="inputDownloadUrl" type="text" placeholder="Nonton.apk atau https://..."></div>
+    </div>
+    <div class="form-group"><label for="inputChangelog">Changelog</label><input class="form-control" id="inputChangelog" type="text" placeholder="Pembaruan versi terbaru..."></div>
+    <button class="btn btn-primary btn-block" type="button" onclick="saveAppFromForm()" style="margin-top:6px"><i class="fa-solid fa-floppy-disk"></i> Simpan aplikasi</button>
+   </div>
+  </div>
 
-          html += '<button class="bottom-nav-item' + (index === 1 ? ' active' : '') + '" onclick="' + onclick + '" data-view="' + item.id + '">' +
-                  '<i class="fa-solid ' + item.icon + '"></i>' +
-                  '<span>' + item.label + '</span>' +
-                  badgeHtml +
-                  '</button>';
+  <!-- ================= MODAL BAGIKAN ================= -->
+  <div class="modal-overlay" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareAppTitle" onclick="closeModal(event, 'shareModal')">
+   <div class="modal-container modal-sm" style="text-align:center">
+    <button class="modal-close" type="button" onclick="closeModalDirect('shareModal')" aria-label="Tutup bagikan"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-icon" style="margin-inline:auto"><i class="fa-solid fa-qrcode"></i></div>
+    <h3 class="modal-title" id="shareAppTitle" style="padding:0">Bagikan aplikasi</h3>
+    <p class="modal-lead">Scan QR Code atau salin tautan di bawah.</p>
+    <div style="display:inline-block;margin:18px 0 14px;padding:10px;border-radius:14px;background:#fff;box-shadow:var(--shadow-md)">
+     <img id="qrImg" width="170" height="170" alt="QR Code aplikasi" decoding="async" style="width:170px;height:170px;display:block;background:#fff">
+    </div>
+    <div class="share-grid">
+     <button class="btn btn-secondary" type="button" onclick="copyAppShareLink()"><i class="fa-solid fa-copy"></i> Salin tautan</button>
+     <button class="btn btn-primary" type="button" onclick="shareAppNative()"><i class="fa-solid fa-paper-plane"></i> Bagikan</button>
+    </div>
+   </div>
+  </div>
 
-          drawerHtml += '<button class="drawer-menu-item" onclick="' + onclick + '">' +
-                        '<i class="fa-solid ' + item.icon + '"></i>' +
-                        '<span>' + item.label + '</span>' +
-                        '</button>';
-        });
+  <!-- ================= COMMAND PALETTE ================= -->
+  <div class="command-overlay" id="commandPalette" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+   <div class="command-box">
+    <div class="command-input-row">
+     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+     <input class="command-input" id="commandInput" type="text" placeholder="Cari aplikasi atau aksi..." autocomplete="off" aria-label="Cari aplikasi atau aksi" aria-controls="commandResults" aria-expanded="true">
+     <kbd>Esc</kbd>
+    </div>
+    <div class="command-results" id="commandResults" role="listbox" aria-label="Hasil pencarian"></div>
+    <div class="command-footer">
+     <span><kbd>↑</kbd><kbd>↓</kbd> navigasi</span>
+     <span><kbd>Enter</kbd> buka</span>
+     <span><kbd>Esc</kbd> tutup</span>
+    </div>
+   </div>
+  </div>
 
-        bottomNav.innerHTML = html;
-        drawerMenu.innerHTML = drawerHtml;
-      }
+  <!-- ================= TOAST ================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+   <i class="fa-solid fa-circle-check"></i>
+   <span id="toastMsg">Berhasil</span>
+  </div>
 
-      // Update active bottom nav item
-      function updateBottomNavActive(viewId) {
-        document.querySelectorAll('.bottom-nav-item').forEach(function(btn) {
-          btn.classList.toggle('active', btn.dataset.view === viewId);
-        });
-      }
-
-      // Expose globally
-      window.applyAppWebUI = applyAppWebUI;
-      window.updateBottomNavActive = updateBottomNavActive;
-      window.loadAppMenu = loadAppMenu;
-      window.isSayutiHubApp = isApp;
-
-      // Run on DOM ready
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', applyAppWebUI);
-      } else {
-        applyAppWebUI();
-      }
-    })();
-  </script>
-  <!-- =========================================================
-         DRAWER FUNCTIONS
-    ========================================================== -->
-  <script>
-    function toggleAppDrawer() {
-      var drawer = document.getElementById('appDrawer');
-      if (drawer) {
-        drawer.classList.toggle('open');
-        drawer.setAttribute('aria-hidden', drawer.classList.contains('open') ? 'false' : 'true');
-      }
-    }
-    function closeAppDrawer() {
-      var drawer = document.getElementById('appDrawer');
-      if (drawer) {
-        drawer.classList.remove('open');
-        drawer.setAttribute('aria-hidden', 'true');
-      }
-    }
-  </script>
-  <!-- =========================================================
-         JAVASCRIPT
-    ========================================================== -->
-  <script src="js/main.js?v=31"></script>
-  <script>
-    // Global helpers for inline onclick
-    window.closeModalDirect = window.closeModalDirect || function (modalId) {
-      var modal = document.getElementById(modalId);
-      if (modal) modal.classList.remove('active');
-    };
-    window.closeModal = window.closeModal || function (event, modalId) {
-      if (event && event.target === event.currentTarget) {
-        window.closeModalDirect(modalId);
-      }
-    };
-  </script>
-  <!-- ADMIN LOGIN FALLBACK -->
-  <script>
-    (function () {
-      function showAdminLogin() {
-        var modal = document.getElementById('adminLoginModal');
-        if (!modal) { console.error('Modal login admin tidak ditemukan.'); return; }
-        modal.classList.add('active');
-        var input = document.getElementById('adminPinInput');
-        if (input) setTimeout(function () { input.focus(); }, 50);
-      }
-      window.openAdminLoginModal = showAdminLogin;
-      document.addEventListener('DOMContentLoaded', function () {
-        var adminButton = document.querySelector('[aria-label="Login admin"]');
-        if (adminButton) {
-          adminButton.addEventListener('click', function (event) {
-            event.preventDefault(); event.stopImmediatePropagation(); showAdminLogin();
-          }, true);
-        }
-        var input = document.getElementById('adminPinInput');
-        if (input) input.addEventListener('keydown', function (event) {
-          if (event.key === 'Enter') { event.preventDefault(); if (typeof window.verifyAdminLogin === 'function') window.verifyAdminLogin(); else alert('Fungsi login belum dimuat. Muat ulang halaman dan coba lagi.'); }
-        });
-      });
-    })();
-  </script>
-  <!-- =========================================================
-         SMALL UI ENHANCEMENT
-    ========================================================== -->
-  <script>
-    /* Sync stats, parse downloads, keyboard accessibility */
-    function syncHeroStats() {
-      var totalApps = document.getElementById('statTotalApps');
-      var totalDownloads = document.getElementById('statTotalDownloads');
-      var totalReviews = document.getElementById('statTotalReviews');
-      var heroApps = document.getElementById('heroTotalApps');
-      var heroDownloads = document.getElementById('heroTotalDownloads');
-      var heroReviews = document.getElementById('heroTotalReviews');
-      if (totalApps && heroApps) heroApps.textContent = totalApps.textContent || '0';
-      if (totalDownloads && heroDownloads) heroDownloads.textContent = totalDownloads.textContent || '0';
-      if (totalReviews && heroReviews) heroReviews.textContent = totalReviews.textContent || '0';
-    }
-    function parseDownloadNumber(value) {
-      if (!value) return 0;
-      var text = String(value).trim().toLowerCase().replace(/\s+/g, '');
-      var match = text.match(/([0-9]+(?:[.,][0-9]+)?)(k|m|jt|juta)?/i);
-      if (!match) return 0;
-      var number = parseFloat(match[1].replace(',', '.'));
-      var unit = match[2] || '';
-      if (unit === 'k') number *= 1000;
-      else if (unit === 'm' || unit === 'jt' || unit === 'juta') number *= 1000000;
-      return Math.round(number);
-    }
-    function syncDownloadTotalFromApps() {
-      var cards = document.querySelectorAll('#appGrid .app-card, #favoritesGrid .app-card, #appsGrid .app-card');
-      var seen = new Set(); var total = 0;
-      cards.forEach(function(card) {
-        var key = card.dataset.appId || card.querySelector('h3')?.textContent?.trim();
-        if (key && seen.has(key)) return;
-        if (key) seen.add(key);
-        var candidates = card.querySelectorAll('[data-downloads], .downloads, .app-meta span, .app-meta');
-        var value = null;
-        for (var i=0; i<candidates.length; i++) {
-          var el = candidates[i];
-          if (el.dataset.downloads) { value = el.dataset.downloads; break; }
-          var text = el.textContent || '';
-          var dm = text.match(/([0-9]+(?:[.,][0-9]+)?)\s*(k|m|jt|juta)?\s*(?:unduhan|downloads?)/i);
-          if (dm) { value = dm[1] + (dm[2] || ''); break; }
-          var rm = text.match(/(?:unduhan|downloads?)\s*[:\\-]?\s*([0-9]+(?:[.,][0-9]+)?)\s*(k|m|jt|juta)?/i);
-          if (rm) { value = rm[1] + (rm[2] || ''); break; }
-        }
-        if (value != null) total += parseDownloadNumber(value);
-      });
-      if (!cards.length) return;
-      var formatted = total.toLocaleString('id-ID');
-      var dashboard = document.getElementById('statTotalDownloads');
-      var hero = document.getElementById('heroTotalDownloads');
-      if (dashboard) dashboard.textContent = formatted;
-      if (hero) hero.textContent = formatted;
-    }
-    // Cukup sinkron sekali setelah render + saat grid berubah (bukan tiap 500ms terus-menerus).
-    var sayutiSyncQueued = false;
-    function scheduleSync() {
-      if (sayutiSyncQueued) return;
-      sayutiSyncQueued = true;
-      var run = function () {
-        sayutiSyncQueued = false;
-        syncHeroStats();
-        syncDownloadTotalFromApps();
-      };
-      if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 800 });
-      else window.setTimeout(run, 120);
-    }
-    document.addEventListener('DOMContentLoaded', scheduleSync);
-    ['appGrid', 'appsGrid', 'favoritesGrid'].forEach(function (id) {
-      var grid = document.getElementById(id);
-      if (grid && window.MutationObserver) {
-        new MutationObserver(scheduleSync).observe(grid, { childList: true });
-      }
-    });
-    document.addEventListener('keydown', function(event) { if (event.key === 'Escape') { document.querySelectorAll('.modal-overlay.active').forEach(function(m) { m.classList.remove('active'); }); } });
-      </script>
-    </body>
-    </html>
+  <!-- ================= SKRIP ================= -->
+  <script src="js/pages.js?v=2"></script>
+  <script src="js/core.js?v=3"></script>
+  <script src="js/main.js?v=40"></script>
+ </body>
+</html>
