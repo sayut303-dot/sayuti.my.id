@@ -57,9 +57,9 @@ APK diunduh oleh *foreground service* ke `Android/data/id.sayuti.hub/files/Downl
 
 Izin yang dipakai: `INTERNET`, `POST_NOTIFICATIONS` (Android 13+), `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_DATA_SYNC`, dan `REQUEST_INSTALL_PACKAGES`.
 
-### CI
+### CI (opsional)
 
-Workflow `.github/workflows/android.yml` membangun APK debug di setiap perubahan folder `android/` dan mengunggahnya sebagai artifact **SayutiHub-debug-apk** pada halaman Actions.
+Template workflow ada di `android/ci/android.yml`. Untuk mengaktifkan build otomatis di GitHub Actions, salin file tersebut ke `.github/workflows/android.yml` lalu push (token/akun perlu izin **workflow**). Workflow membangun APK debug setiap ada perubahan di folder `android/` dan mengunggahnya sebagai artifact **SayutiHub-debug-apk**.
 
 ## Struktur
 
@@ -76,6 +76,7 @@ tools/build-app-pages.mjs       Generator halaman detail, sitemap, robots, js/pa
 tools/build-icons.mjs           Generator css/icons.css dari SVG Font Awesome
 tools/export-android-catalog.mjs  Generator android/app/src/main/assets/catalog.json
 android/                        Aplikasi Android native (Kotlin + Compose)
+android/ci/android.yml          Template workflow build APK (opsional)
 cloudflare/worker.js            API login, upload APK/logo, sinkronisasi katalog
 sw.js                           Service worker
 manifest.json                   Manifest PWA
