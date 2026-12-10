@@ -1,12 +1,13 @@
 {
   "name": "sayuti.my.id",
   "version": "3.0.0",
-  "description": "SayutiHub — katalog aplikasi Android dan tools Windows dengan pencarian cepat, halaman detail, ulasan, dan panel admin.",
+  "description": "SayutiHub — katalog aplikasi Android dan tools Windows dengan pencarian cepat, halaman detail, ulasan, panel admin, dan aplikasi Android native.",
   "private": true,
   "scripts": {
-    "build": "node tools/build-icons.mjs && node tools/build-app-pages.mjs",
+    "build": "node tools/build-icons.mjs && node tools/build-app-pages.mjs && node tools/export-android-catalog.mjs",
     "build:pages": "node tools/build-app-pages.mjs",
-    "build:icons": "node tools/build-icons.mjs"
+    "build:icons": "node tools/build-icons.mjs",
+    "build:catalog": "node tools/export-android-catalog.mjs"
   },
   "repository": {
     "type": "git",
@@ -16,7 +17,10 @@
     "apk",
     "katalog-aplikasi",
     "sayutihub",
-    "static-site"
+    "static-site",
+    "android",
+    "kotlin",
+    "compose"
   ],
   "type": "commonjs",
   "bugs": {

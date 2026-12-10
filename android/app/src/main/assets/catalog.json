@@ -1,0 +1,230 @@
+[
+  {
+    "id": 1,
+    "title": "Toko Sembako",
+    "category": "android",
+    "status": "Featured",
+    "icon": "fa-store",
+    "shortDesc": "Manajemen penjualan, inventaris barang, dan laporan keuangan toko sembako otomatis.",
+    "fullDesc": "Sistem POS (Point of Sale) lengkap khusus untuk toko sembako dan kelontong. Dilengkapi pencatatan stok otomatis.",
+    "version": "v7.0",
+    "format": "APK File",
+    "downloads": 4121,
+    "downloadUrl": "tokoSembako v7.0.apk",
+    "changelog": "Peningkatan stabilitas aplikasi.",
+    "screenshots": [],
+    "reviews": [
+      {
+        "name": "Budi Santoso",
+        "rating": 5,
+        "comment": "Sangat membantu kasir!"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Sayuti AutoClicker",
+    "category": "windows",
+    "status": "Trending",
+    "icon": "fa-laptop-code",
+    "shortDesc": "Software otomatisasi klik mouse untuk komputer Windows dengan preset mudah.",
+    "fullDesc": "Software utilitas Windows untuk melakukan klik otomatis berkecepatan tinggi.",
+    "version": "v1.2.0",
+    "format": "8 MB EXE",
+    "downloads": 1850,
+    "downloadUrl": "#",
+    "changelog": "Dukungan Multi-Point Clicking.",
+    "screenshots": [],
+    "reviews": [
+      {
+        "name": "Rian Gamer",
+        "rating": 5,
+        "comment": "Lancar jaya!"
+      }
+    ]
+  },
+  {
+    "title": "KlikWaCepat",
+    "category": "android",
+    "status": "Featured",
+    "icon": "logo_1787495641002_1000262996.jpg",
+    "shortDesc": "Kirim pesan WhatsApp tanpa perlu menyimpan nomor ke kontak.",
+    "fullDesc": "Aplikasi praktis dan ringan untuk memulai percakapan WhatsApp ke nomor baru secara instan tanpa harus menyimpannya terlebih dahulu ke daftar kontak HP Anda. Cukup masukkan nomor tujuan dan langsung chat dengan cepat!\n",
+    "version": "V2.1",
+    "format": "APK File",
+    "downloadUrl": "KlikWaCepat v2.1.apk",
+    "changelog": "Rilis perdana aplikasi Klik untuk Chat versi 2.1.0.",
+    "id": 1787488454945,
+    "downloads": 241,
+    "reviews": [
+      {
+        "name": "Tim SayutiHub",
+        "rating": 4,
+        "comment": "Membuka chat ke nomor baru tanpa menyimpan kontak. Alurnya cepat dan tanpa langkah berlebih.",
+        "curated": true
+      }
+    ],
+    "screenshots": []
+  },
+  {
+    "title": "NETmeter",
+    "category": "android",
+    "status": "Updated",
+    "icon": "logo_1789563104872_1000267274.jpg",
+    "shortDesc": "NETmeter adalah aplikasi pemantau kecepatan internet secara real-time yang dilengkapi fitur Speed Test untuk mengukur kecepatan Download, Upload, Ping, dan kualitas koneksi internet.",
+    "fullDesc": "NETmeter adalah aplikasi monitoring jaringan yang membantu Anda memantau kondisi dan kecepatan koneksi internet dengan mudah. Kecepatan internet dapat ditampilkan secara real-time sehingga Anda bisa mengetahui penggunaan jaringan secara langsung dari perangkat.\nFitur utama:\n📶 Monitor kecepatan internet secara real-time\n🚀 Speed Test untuk mengukur kecepatan Download\n📤 Mengukur kecepatan Upload\n⚡ Menampilkan Ping/Latency\n📊 Informasi koneksi jaringan\n🔔 Pemantauan kecepatan melalui notifikasi/status bar\n📱 Tampilan sederhana, modern, dan ringan\n🌐 Membantu mengetahui kondisi koneksi saat menggunakan Wi-Fi maupun data seluler\nNETmeter dirancang agar pengguna dapat mengetahui performa koneksi internet dengan cepat tanpa tampilan yang rumit.",
+    "version": "V1.1",
+    "format": "APK File",
+    "downloadUrl": "NETmeter.apk",
+    "changelog": "Update v1.1: Perbaikan performa monitoring real-time, optimasi Speed Test, UI diperbaiki, ukuran APK diperkecil.",
+    "id": 1789563107175,
+    "downloads": 3,
+    "reviews": [
+      {
+        "name": "Tim SayutiHub",
+        "rating": 4,
+        "comment": "Menampilkan ping dan kecepatan jaringan secara langsung, berguna saat mengecek koneksi.",
+        "curated": true
+      }
+    ],
+    "screenshots": []
+  },
+  {
+    "id": 1790000000001,
+    "title": "Nonton",
+    "category": "android",
+    "status": "New",
+    "icon": "logo_1794307145094_Gemini_Generated_Image_vtzv6vtzv6vtzv6v.webp",
+    "shortDesc": "Nikmati hiburan streaming film dan serial dalam satu aplikasi dengan tampilan praktis dan pemutar video terintegrasi.",
+    "fullDesc": "Nonton adalah aplikasi hiburan streaming yang memudahkan Anda menjelajahi dan menikmati berbagai tayangan film serta serial melalui satu tempat. Dengan tampilan sederhana dan navigasi yang praktis, Anda dapat membuka katalog tayangan dan memutar video langsung dari aplikasi.\n\nFitur utama:\n🎬 Akses halaman katalog streaming film dan serial\n▶️ Pemutaran video melalui pemutar terintegrasi\n📱 Praktis digunakan langsung dari perangkat Android\n🌐 Terhubung ke layanan streaming VidBox\n✨ Antarmuka sederhana untuk pengalaman menonton yang nyaman\n\nCatatan: Ketersediaan tayangan dan pemutaran bergantung pada layanan streaming serta koneksi internet. Nonton bukan aplikasi resmi Netflix dan tidak berafiliasi dengan Netflix.",
+    "version": "v1.0.0",
+    "format": "APK File",
+    "downloads": 1,
+    "downloadUrl": "Nonton.apk",
+    "changelog": "Rilis perdana aplikasi Nonton dengan akses streaming dan pemutar video terintegrasi.",
+    "screenshots": [],
+    "reviews": [
+      {
+        "name": "Tim SayutiHub",
+        "rating": 4,
+        "comment": "Pemutar video lokal yang ringan dan langsung memutar berkas tanpa pengaturan rumit.",
+        "curated": true
+      }
+    ]
+  },
+  {
+    "id": 1794320000001,
+    "title": "Dopamine TV",
+    "category": "android",
+    "status": "New",
+    "icon": "logo_1794317714724_377.webp",
+    "shortDesc": "Aplikasi streaming TV & film dengan antarmuka modern, ringan, dan mudah digunakan.",
+    "fullDesc": "Dopamine TV adalah aplikasi hiburan untuk menonton TV & film secara streaming dengan tampilan yang sederhana dan modern. Cocok untuk pengguna yang ingin akses cepat ke berbagai channel/tayangan dari satu tempat.\n\nFitur utama:\n📺 Streaming TV & film dari berbagai sumber\n⚡ Antarmuka ringan dan responsif\n📱 Mudah digunakan di perangkat Android\n🌐 Membutuhkan koneksi internet stabil\n\nCatatan: Ketersediaan tayangan bergantung pada sumber streaming dan koneksi internet. Dopamine TV bukan aplikasi resmi dan tidak berafiliasi dengan penyedia konten.",
+    "version": "1.0.6",
+    "format": "APK File",
+    "downloads": 1,
+    "downloadUrl": "Dopamine tv 1.0.6 (SFILE.MOBI).apk",
+    "changelog": "Rilis perdana Dopamine TV v1.0.6.",
+    "screenshots": [],
+    "reviews": [
+      {
+        "name": "Tim SayutiHub",
+        "rating": 5,
+        "comment": "Daftar channel tersusun rapi, pencarian cepat, dan nyaman dipakai di layar ponsel.",
+        "curated": true
+      }
+    ]
+  },
+  {
+    "id": 1794320000002,
+    "title": "Resistor",
+    "category": "tools",
+    "status": "New",
+    "icon": "Resistor-icon-v2.png",
+    "shortDesc": "Kalkulator resistor DIP (color band 4/5) dan SMD (3 digit, 4 digit, EIA-96).",
+    "fullDesc": "Aplikasi kalkulator resistor lengkap untuk menghitung nilai resistor dari gelang warna DIP 4 band dan 5 band, serta kode SMD 3 digit, 4 digit, dan EIA-96. Tampilan pilihan warna interaktif, hasil dalam Ω/kΩ/MΩ/GΩ dengan toleransi. Cocok untuk teknisi elektronik dan hobi.\\n\\nFitur utama:\\n⚡ Kalkulator DIP 4 band & 5 band\\n🔢 Kode SMD 3 digit & 4 digit\\n🔤 Kode EIA-96\\n🎨 Pilihan warna visual\\n📱 Ringan dan mudah digunakan\\n\\nCatatan: Gunakan sebagai alat bantu; selalu verifikasi dengan multimeter bila perlu.",
+    "version": "2.8",
+    "format": "APK File",
+    "downloads": 0,
+    "downloadUrl": "Resistor-2.8.apk",
+    "changelog": "Resistor v2.8: SMD pakai spinner angka + visual kode, DIP 4/5/6 dengan gambar resistor real-time, Seri & Paralel, state tersimpan, icon adaptive.",
+    "screenshots": [],
+    "reviews": [
+      {
+        "name": "Tim SayutiHub",
+        "rating": 5,
+        "comment": "Kalkulator nilai resistor dengan hasil instan. Praktis untuk belajar dan praktikum elektronika.",
+        "curated": true
+      }
+    ]
+  },
+  {
+    "id": 1794320000003,
+    "title": "CloudA6000 Remote",
+    "category": "tools",
+    "status": "New",
+    "icon": "fa-cloud",
+    "shortDesc": "Panel kontrol remote untuk server Cloud A6000 (monitoring GPU, manajemen job render, terminal). File ZIP dilindungi password.",
+    "fullDesc": "Aplikasi klien resmi untuk mengakses dashboard Cloud A6000 dari Android. Fitur: monitoring GPU real-time (suhu, VRAM, utilization), manajemen job render video (submit, status, download hasil), terminal remote, manajemen file, dan notifikasi job selesai. File distribusi berupa ZIP terenkripsi AES-256 dengan password untuk keamanan.",
+    "version": "1.13",
+    "format": "ZIP (password protected)",
+    "downloads": 0,
+    "downloadUrl": "CloudA6000-1.13-password.zip",
+    "changelog": "v1.13: Dukungan render queue baru, perbaikan koneksi WebSocket, UI responsif untuk layar mobile.",
+    "screenshots": [],
+    "reviews": [
+      {
+        "name": "Tim SayutiHub",
+        "rating": 4,
+        "comment": "Remote control untuk workstation CloudA6000 dengan koneksi yang stabil saat dipakai harian.",
+        "curated": true
+      }
+    ]
+  },
+  {
+    "id": 1794320000004,
+    "title": "Vidioplayer",
+    "category": "android",
+    "status": "New",
+    "icon": "vidioplayer-icon.jpg",
+    "shortDesc": "Pemutar video universal dengan dukungan hardware decoding, subtitle, dan streaming jaringan.",
+    "fullDesc": "Vidioplayer adalah pemutar video serbaguna untuk Android yang mendukung hampir semua format video (MP4, MKV, AVI, MOV, FLV, dll). Fitur: hardware decoding (MediaCodec), dukungan subtitle (SRT, ASS, VTT), streaming URL (HLS, DASH), pengaturan kecepatan putar, gesture kontrol volume/brightness/seek, playlist, dan UI modern material design.",
+    "version": "1.0.0",
+    "format": "APK File",
+    "downloads": 0,
+    "downloadUrl": "Vidioplayer.apk",
+    "changelog": "Rilis perdana Vidioplayer v1.0.0.",
+    "screenshots": [],
+    "reviews": [
+      {
+        "name": "Tim SayutiHub",
+        "rating": 4,
+        "comment": "Mendukung banyak format video dan subtitle dengan ukuran aplikasi yang kecil.",
+        "curated": true
+      }
+    ]
+  },
+  {
+    "id": 1794320000006,
+    "title": "OTG Backup Manager",
+    "category": "tools",
+    "status": "New",
+    "icon": "otgbackup-icon.png",
+    "shortDesc": "Backup & restore data ke USB OTG tanpa root, support file manager dan scheduled backup.",
+    "fullDesc": "OTG Backup Manager adalah aplikasi untuk backup dan restore data ke penyimpanan USB OTG (On-The-Go) tanpa memerlukan akses root. Mendukung backup otomatis terjadwal, file manager terintegrasi, dan berbagai format penyimpanan eksternal.\n\nFitur utama:\n💾 Backup data aplikasi, foto, video, dokumen ke USB OTG\n🔄 Restore data dari backup dengan mudah\n⏰ Scheduled backup otomatis (harian/mingguan/bulanan)\n📁 File manager terintegrasi untuk kelola file di USB OTG\n📱 Support berbagai format USB (FAT32, exFAT, NTFS)\n🔔 Notifikasi status backup\n🔒 Tanpa root, aman dan mudah digunakan\n⚡ Transfer cepat dengan protokol USB standar",
+    "version": "1.0",
+    "format": "APK File",
+    "downloads": 0,
+    "downloadUrl": "OTGbackup.apk",
+    "changelog": "Rilis perdana OTG Backup Manager v1.0 dengan backup/restore ke USB OTG, scheduled backup, dan file manager.",
+    "screenshots": [],
+    "reviews": [
+      {
+        "name": "Tim SayutiHub",
+        "rating": 5,
+        "comment": "Backup dan restore langsung ke USB OTG, memudahkan memindahkan data tanpa komputer.",
+        "curated": true
+      }
+    ]
+  }
+]

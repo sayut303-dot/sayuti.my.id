@@ -17,22 +17,68 @@ Katalog aplikasi Android dan tools Windows buatan Sayuti. Dibangun sebagai situs
 - **PWA** — service worker dengan strategi network-first untuk halaman dan cache-first untuk aset, plus manifest dan *install prompt*.
 - **Aksesibilitas** — skip link, fokus terlihat, dialog dengan focus trap, dukungan `prefers-reduced-motion`, dan `prefers-contrast`.
 
+## Aplikasi Android native
+
+Folder [`android/`](android) berisi aplikasi Android native (Kotlin + Jetpack Compose) untuk katalog SayutiHub.
+
+Fitur:
+
+- Katalog dengan pencarian instan, filter kategori, dan urutan (terpopuler, rating, nama, terbaru).
+- Halaman detail aplikasi: deskripsi, changelog, informasi versi, rating, dan ulasan kurasi.
+- **Unduhan APK** dengan progres real-time, notifikasi, pembatalan, unduhan ulang, dan riwayat.
+- Pemasangan APK langsung dari aplikasi atau notifikasi melalui `FileProvider`.
+- Favorit, tema sistem/terang/gelap, dan tab unduhan dengan badge.
+- Katalog diambil dari `https://sayuti.my.id/js/main.js` dan disimpan sebagai cache; ada salinan luring di `assets/catalog.json`.
+
+Persyaratan: **Android 11 (API 30) atau lebih baru**, Android Studio terbaru (proyek memakai AGP 9.3.3, Gradle 9.5, Kotlin 2.2.10), dan JDK 17+ (JDK bawaan Android Studio sudah cukup).
+
+### Build di Android Studio
+
+1. Buka folder `android/` sebagai proyek (bukan root repository).
+2. Tunggu Gradle Sync selesai.
+3. Pilih perangkat/emulator Android 11+ lalu **Run**.
+4. APK debug dihasilkan di `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+`local.properties` berisi `sdk.dir` milik mesin ini dan tidak di-commit. Android Studio akan membuatnya otomatis bila belum ada.
+
+### Katalog untuk aplikasi
+
+Aset luring dibuat dari katalog web:
+
+```bash
+npm run build:catalog
+```
+
+Jalankan setiap kali `js/main.js` berubah. Aplikasi tetap mencoba memuat katalog terbaru dari jaringan saat dibuka.
+
+### Unduhan & izin
+
+APK diunduh oleh *foreground service* ke `Android/data/id.sayuti.hub/files/Download/apk/`, sehingga unduhan berlanjut saat aplikasi di latar belakang. Progres muncul di notifikasi dan tab **Unduhan**. Saat memasang, Android meminta izin **Instal aplikasi tidak dikenal** untuk SayutiHub; tombol pintasan tersedia di Pengaturan aplikasi.
+
+Izin yang dipakai: `INTERNET`, `POST_NOTIFICATIONS` (Android 13+), `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_DATA_SYNC`, dan `REQUEST_INSTALL_PACKAGES`.
+
+### CI
+
+Workflow `.github/workflows/android.yml` membangun APK debug di setiap perubahan folder `android/` dan mengunggahnya sebagai artifact **SayutiHub-debug-apk** pada halaman Actions.
+
 ## Struktur
 
 ```
-index.html                 Halaman utama (katalog, favorit, admin)
-app/<slug>.html            Halaman detail aplikasi (hasil generate)
-css/style.css              Design system & seluruh komponen
-css/icons.css              Ikon SVG (hasil generate)
-js/core.js                 Utilitas bersama: tema, favorit, ulasan, unduhan, toast, share
-js/main.js                 Katalog (let dbApps) + logika halaman utama & admin
-js/app-page.js             Logika halaman detail
-js/pages.js                Daftar slug halaman detail (hasil generate)
-tools/build-app-pages.mjs  Generator halaman detail, sitemap, robots, js/pages.js
-tools/build-icons.mjs      Generator css/icons.css dari SVG Font Awesome
-cloudflare/worker.js       API login, upload APK/logo, sinkronisasi katalog
-sw.js                      Service worker
-manifest.json              Manifest PWA
+index.html                      Halaman utama (katalog, favorit, admin)
+app/<slug>.html                 Halaman detail aplikasi (hasil generate)
+css/style.css                   Design system & seluruh komponen
+css/icons.css                   Ikon SVG (hasil generate)
+js/core.js                      Utilitas bersama: tema, favorit, ulasan, unduhan, toast, share
+js/main.js                      Katalog (let dbApps) + logika halaman utama & admin
+js/app-page.js                  Logika halaman detail
+js/pages.js                     Daftar slug halaman detail (hasil generate)
+tools/build-app-pages.mjs       Generator halaman detail, sitemap, robots, js/pages.js
+tools/build-icons.mjs           Generator css/icons.css dari SVG Font Awesome
+tools/export-android-catalog.mjs  Generator android/app/src/main/assets/catalog.json
+android/                        Aplikasi Android native (Kotlin + Compose)
+cloudflare/worker.js            API login, upload APK/logo, sinkronisasi katalog
+sw.js                           Service worker
+manifest.json                   Manifest PWA
 ```
 
 ## Menambah / mengubah aplikasi

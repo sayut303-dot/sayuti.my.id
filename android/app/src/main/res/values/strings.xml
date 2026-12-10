@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SayutiHub</string>
+    <string name="download_channel_name">Unduhan</string>
+    <string name="download_channel_desc">Progres unduhan APK</string>
+</resources>
