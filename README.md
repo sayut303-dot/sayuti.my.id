@@ -28,6 +28,7 @@ Fitur:
 - Katalog dengan pencarian instan, filter kategori, dan urutan (terpopuler, rating, nama, terbaru).
 - Halaman detail aplikasi: deskripsi, changelog, informasi versi, rating, dan ulasan kurasi.
 - **Unduhan APK** dengan progres real-time, notifikasi, pembatalan, unduhan ulang, dan riwayat.
+- Resolusi DNS cadangan (DNS-over-HTTPS) agar unduhan tetap jalan saat DNS Wi-Fi/operator memblokir domain; tersedia juga tombol **Unduh lewat browser** jika server tetap tidak terjangkau.
 - Pemasangan APK langsung dari aplikasi atau notifikasi melalui `FileProvider`.
 - Favorit, tema sistem/terang/gelap, dan tab unduhan dengan badge.
 - Katalog diambil dari `https://sayuti.my.id/js/main.js` dan disimpan sebagai cache; ada salinan luring di `assets/catalog.json`.

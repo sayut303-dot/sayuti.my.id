@@ -115,7 +115,10 @@ fun AppRoot(viewModel: MainViewModel) {
             onInstall = { file -> ApkInstaller.open(context, file) },
             onOpenApp = { id -> detailId = id },
             onShare = { shareApp(context, detailApp) },
-            onOpenWeb = { openUrl(context, detailApp.webUrl) }
+            onOpenWeb = { openUrl(context, detailApp.webUrl) },
+            onOpenDownloadInBrowser = {
+                openUrl(context, detailApp.apkUrl ?: detailApp.webUrl)
+            }
         )
         return
     }

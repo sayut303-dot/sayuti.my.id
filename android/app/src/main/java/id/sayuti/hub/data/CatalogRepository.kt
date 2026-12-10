@@ -3,11 +3,10 @@ package id.sayuti.hub.data
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 
 class CatalogRepository(private val context: Context) {
 
@@ -34,31 +33,15 @@ class CatalogRepository(private val context: Context) {
     }
 
     private fun fetchCatalogJson(): String {
-        var url = URL(CATALOG_URL)
-        var redirects = 0
-        while (true) {
-            val connection = (url.openConnection() as HttpURLConnection).apply {
-                connectTimeout = 15_000
-                readTimeout = 25_000
-                instanceFollowRedirects = false
-                setRequestProperty("Accept", "text/javascript, application/javascript, */*")
-                setRequestProperty("User-Agent", "SayutiHub-Android/${android.os.Build.VERSION.RELEASE}")
-            }
-            try {
-                val code = connection.responseCode
-                if (code in 300..399) {
-                    val location = connection.getHeaderField("Location")
-                        ?: error("Server mengalihkan tanpa lokasi")
-                    url = URL(url, location)
-                    if (++redirects > 5) error("Terlalu banyak pengalihan")
-                    continue
-                }
-                if (code !in 200..299) error("Server merespons HTTP $code")
-                val body = connection.inputStream.bufferedReader().use { it.readText() }
-                return extractCatalogJson(body)
-            } finally {
-                connection.disconnect()
-            }
+        val request = Request.Builder()
+            .url(CATALOG_URL)
+            .header("Accept", "text/javascript, application/javascript, */*")
+            .header("User-Agent", HttpClients.USER_AGENT)
+            .build()
+        HttpClients.client.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) error("Server merespons HTTP ${response.code}")
+            val body = response.body?.string() ?: error("Server mengirim respons kosong")
+            return extractCatalogJson(body)
         }
     }
 

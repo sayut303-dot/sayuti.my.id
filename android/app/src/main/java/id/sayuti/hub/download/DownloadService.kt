@@ -5,11 +5,13 @@ import android.content.Context
 import android.content.Intent
 import android.os.Environment
 import android.os.IBinder
+import android.util.Log
 import androidx.core.content.ContextCompat
 import id.sayuti.hub.data.DownloadStatus
 import id.sayuti.hub.data.DownloadStore
 import id.sayuti.hub.data.DownloadTask
 import id.sayuti.hub.data.DownloadedFile
+import id.sayuti.hub.data.HttpClients
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -20,9 +22,12 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import okhttp3.Request
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
+import java.io.FileNotFoundException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
+import javax.net.ssl.SSLException
 
 class DownloadService : Service() {
 
@@ -98,9 +103,10 @@ class DownloadService : Service() {
                 DownloadStore.removeActive(appId)
                 throw canceled
             } catch (failure: Throwable) {
+                Log.w(TAG, "Unduhan ${initial.url} gagal", failure)
                 val failed = initial.copy(
                     status = DownloadStatus.FAILED,
-                    error = failure.message ?: "Unduhan gagal"
+                    error = errorMessage(failure)
                 )
                 DownloadStore.update(failed)
                 DownloadNotifications.notifyFailed(this@DownloadService, failed)
@@ -126,8 +132,7 @@ class DownloadService : Service() {
         task: DownloadTask,
         onProgress: (Long, Long) -> Unit
     ): File = withContext(Dispatchers.IO) {
-        val directory = File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "apk")
-            .apply { mkdirs() }
+        val directory = downloadDirectory()
         val safeName = task.fileName
             .replace(Regex("[\\\\/:*?\"<>|]"), "_")
             .ifBlank { "aplikasi.apk" }
@@ -135,65 +140,83 @@ class DownloadService : Service() {
         val temp = File(directory, "$safeName.part")
         if (temp.exists()) temp.delete()
 
-        var connection: HttpURLConnection? = null
+        var moved = false
         try {
-            var url = URL(task.url)
-            var redirects = 0
-            while (true) {
-                ensureActive()
-                val conn = (url.openConnection() as HttpURLConnection).apply {
-                    connectTimeout = 20_000
-                    readTimeout = 30_000
-                    instanceFollowRedirects = false
-                    setRequestProperty("User-Agent", "SayutiHub-Android/1.0")
-                    setRequestProperty("Accept", "*/*")
+            val request = Request.Builder()
+                .url(task.url)
+                .header("User-Agent", HttpClients.USER_AGENT)
+                .header("Accept", "*/*")
+                .build()
+            HttpClients.client.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) {
+                    error("Server merespons HTTP ${response.code}")
                 }
-                connection = conn
-                val code = conn.responseCode
-                if (code in 300..399) {
-                    val location = conn.getHeaderField("Location")
-                        ?: error("Server mengalihkan tanpa lokasi")
-                    conn.disconnect()
-                    url = URL(url, location)
-                    if (++redirects > 5) error("Terlalu banyak pengalihan")
-                    continue
+                val contentType = response.header("Content-Type").orEmpty()
+                if (contentType.startsWith("text/html", ignoreCase = true)) {
+                    error("Server mengembalikan halaman web, bukan berkas.")
                 }
-                if (code !in 200..299) error("Server merespons HTTP $code")
-                break
-            }
-
-            val active = connection ?: error("Koneksi tidak tersedia")
-            val total = active.contentLengthLong
-            onProgress(0L, total)
-            active.inputStream.use { input ->
-                temp.outputStream().use { output ->
-                    val buffer = ByteArray(64 * 1024)
-                    var bytes = 0L
-                    var lastUpdate = 0L
-                    while (isActive) {
-                        val read = input.read(buffer)
-                        if (read < 0) break
-                        output.write(buffer, 0, read)
-                        bytes += read
-                        val now = System.currentTimeMillis()
-                        if (now - lastUpdate >= 250L) {
-                            lastUpdate = now
-                            onProgress(bytes, total)
+                val body = response.body ?: error("Server mengirim respons kosong")
+                val total = body.contentLength()
+                onProgress(0L, total)
+                body.byteStream().use { input ->
+                    temp.outputStream().use { output ->
+                        val buffer = ByteArray(64 * 1024)
+                        var bytes = 0L
+                        var lastUpdate = 0L
+                        while (isActive) {
+                            val read = input.read(buffer)
+                            if (read < 0) break
+                            output.write(buffer, 0, read)
+                            bytes += read
+                            val now = System.currentTimeMillis()
+                            if (now - lastUpdate >= 250L) {
+                                lastUpdate = now
+                                onProgress(bytes, total)
+                            }
+                        }
+                        ensureActive()
+                        onProgress(bytes, total)
+                        if (total > 0L && bytes != total) {
+                            error("Unduhan terputus (${bytes} dari ${total} byte)")
                         }
                     }
-                    onProgress(bytes, total)
                 }
             }
 
+            ensureActive()
             if (target.exists()) target.delete()
             if (!temp.renameTo(target)) {
                 temp.copyTo(target, overwrite = true)
                 temp.delete()
             }
+            moved = true
             target
         } finally {
-            connection?.disconnect()
+            if (!moved) temp.delete()
         }
+    }
+
+    private fun downloadDirectory(): File {
+        val external = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+        if (external != null) {
+            val preferred = File(external, "apk")
+            if ((preferred.exists() || preferred.mkdirs()) && preferred.canWrite()) {
+                return preferred
+            }
+        }
+        return File(filesDir, "downloads/apk").apply { mkdirs() }
+    }
+
+    private fun errorMessage(failure: Throwable): String = when (failure) {
+        is UnknownHostException ->
+            "Tidak bisa menemukan server. Periksa koneksi internet atau coba jaringan lain."
+        is SocketTimeoutException ->
+            "Koneksi ke server terlalu lama. Coba lagi."
+        is SSLException ->
+            "Koneksi aman ke server gagal. Coba lagi."
+        is FileNotFoundException ->
+            "Tidak bisa menyimpan file. Periksa ruang penyimpanan."
+        else -> failure.message ?: "Unduhan gagal"
     }
 
     private fun maybeUpdateNotification() {
@@ -234,6 +257,7 @@ class DownloadService : Service() {
     }
 
     companion object {
+        private const val TAG = "SayutiHub"
         private const val ACTION_START = "id.sayuti.hub.action.DOWNLOAD_START"
         private const val ACTION_CANCEL = "id.sayuti.hub.action.DOWNLOAD_CANCEL"
         private const val EXTRA_APP_ID = "app_id"

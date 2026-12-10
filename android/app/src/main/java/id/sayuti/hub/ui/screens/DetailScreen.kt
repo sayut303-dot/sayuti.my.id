@@ -76,7 +76,8 @@ fun DetailScreen(
     onInstall: (File) -> Unit,
     onOpenApp: (Long) -> Unit,
     onShare: () -> Unit,
-    onOpenWeb: () -> Unit
+    onOpenWeb: () -> Unit,
+    onOpenDownloadInBrowser: () -> Unit
 ) {
     val active = task != null &&
         (task.status == DownloadStatus.QUEUED || task.status == DownloadStatus.RUNNING)
@@ -135,7 +136,8 @@ fun DetailScreen(
                     completed = completed,
                     onDownload = onDownload,
                     onCancelDownload = onCancelDownload,
-                    onInstall = onInstall
+                    onInstall = onInstall,
+                    onOpenDownloadInBrowser = onOpenDownloadInBrowser
                 )
             }
 
@@ -292,7 +294,8 @@ private fun DownloadCard(
     completed: Boolean,
     onDownload: () -> Unit,
     onCancelDownload: () -> Unit,
-    onInstall: (File) -> Unit
+    onInstall: (File) -> Unit,
+    onOpenDownloadInBrowser: () -> Unit
 ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -388,6 +391,19 @@ private fun DownloadCard(
                     Spacer(Modifier.height(12.dp))
                     Button(onClick = onDownload, modifier = Modifier.fillMaxWidth()) {
                         Text("Coba lagi")
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedButton(
+                        onClick = onOpenDownloadInBrowser,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Icon(
+                            Icons.AutoMirrored.Rounded.OpenInNew,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text("Unduh lewat browser")
                     }
                 }
 
